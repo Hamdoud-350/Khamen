@@ -79,6 +79,7 @@ fun GuessThePlayerApp(viewModel: GameViewModel) {
         AppScreen.HAND_BACK_TO_ASKER -> HandBackToAskerScreen(viewModel, state)
         AppScreen.AFTER_ANSWER -> AfterAnswerScreen(viewModel, state)
         AppScreen.ROUND_END -> RoundEndScreen(viewModel, state)
+        AppScreen.LAN -> LanScreen(viewModel)
     }
 
     val message = state.message
@@ -129,7 +130,7 @@ fun GuessThePlayerApp(viewModel: GameViewModel) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun ScreenColumn(content: @Composable () -> Unit) {
+internal fun ScreenColumn(content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -142,7 +143,7 @@ private fun ScreenColumn(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ScreenTitle(title: String, subtitle: String? = null) {
+internal fun ScreenTitle(title: String, subtitle: String? = null) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -166,7 +167,7 @@ private fun ScreenTitle(title: String, subtitle: String? = null) {
 }
 
 @Composable
-private fun SectionCard(title: String, content: @Composable () -> Unit) {
+internal fun SectionCard(title: String, content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -187,7 +188,7 @@ private fun SectionCard(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun PrimaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun PrimaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         enabled = enabled,
@@ -200,7 +201,7 @@ private fun PrimaryAction(text: String, enabled: Boolean = true, onClick: () -> 
 }
 
 @Composable
-private fun SecondaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun SecondaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
@@ -214,7 +215,7 @@ private fun SecondaryAction(text: String, enabled: Boolean = true, onClick: () -
 
 /** زر اختيار صغير على هيئة شريحة، من دون الاعتماد على مكوّنات تجريبية. */
 @Composable
-private fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit) {
+internal fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(
         modifier = Modifier
@@ -239,7 +240,7 @@ private fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit) {
 
 /** كرات محاولات التخمين المتبقية: كرة ممتلئة لكل محاولة متبقية وباهتة للمستخدمة. */
 @Composable
-private fun AttemptsBalls(attemptsLeft: Int) {
+internal fun AttemptsBalls(attemptsLeft: Int) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -266,7 +267,7 @@ private val PlayerColors = listOf(
 
 /** دائرة ملونة تحمل أول حرف من اسم اللاعب، أو رقمه قبل كتابة الاسم. */
 @Composable
-private fun PlayerAvatar(name: String, index: Int, modifier: Modifier = Modifier) {
+internal fun PlayerAvatar(name: String, index: Int, modifier: Modifier = Modifier) {
     val color = PlayerColors[index.mod(PlayerColors.size)]
     Box(
         modifier = modifier
@@ -387,7 +388,7 @@ private fun HandPhoneScreen(
 
 /** بطاقة لاعب كرة قدم بمعلوماتها الكاملة، من دون شعارات أو صور رسمية. */
 @Composable
-private fun FootballerCard(footballer: Footballer, currentYear: Int) {
+internal fun FootballerCard(footballer: Footballer, currentYear: Int) {
     val rows = mutableListOf<Pair<String, String>>()
     rows += "الجنسية" to footballer.nationality
     if (footballer.continent.isNotBlank()) rows += "القارة" to footballer.continent
@@ -500,7 +501,18 @@ private fun HomeScreen(viewModel: GameViewModel, state: GameUiState) {
             )
         }
 
-        SectionCard("اللاعبون (${state.playerCount} من ${GameEngine.MAX_PLAYERS})") {
+        SectionCard("كل لاعب على هاتفه عبر الشبكة المحلية") {
+            Text(
+                text = "أنشئ غرفة على هاتفك أو انضم إلى غرفة صديق، على شبكة " +
+                    "Wi-Fi نفسها أو عبر نقطة اتصال أحد الهاتفين، من دون إنترنت. " +
+                    "لكل لاعب بطاقته السرية على هاتفه وحده.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            PrimaryAction("🌐 إنشاء غرفة أو الانضمام عبر LAN") { viewModel.openLan() }
+        }
+
+        SectionCard("أو على هاتف واحد بالتناوب — اللاعبون (${state.playerCount} من ${GameEngine.MAX_PLAYERS})") {
             Text(
                 text = "أضف من تريد اللعب معه؛ لكل لاعب لون يميّزه طوال الجولة.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -545,7 +557,7 @@ private fun HomeScreen(viewModel: GameViewModel, state: GameUiState) {
             .map { it.lowercase() }.distinct().size !=
             enteredNames.count { it.isNotEmpty() }
         val namesReady = enteredNames.all { it.isNotBlank() } && !hasDuplicateNames
-        PrimaryAction("ابدأ اللعب معًا", enabled = namesReady) { viewModel.startGame() }
+        PrimaryAction("ابدأ على هاتف واحد", enabled = namesReady) { viewModel.startGame() }
         if (!namesReady) {
             Text(
                 text = if (hasDuplicateNames) {
@@ -912,9 +924,10 @@ private enum class QuestionCategory(val labelAr: String) {
 }
 
 @Composable
-private fun QuestionBuilder(
+internal fun QuestionBuilder(
     viewModel: GameViewModel,
-    target: Participant?,
+    targetName: String?,
+    askButtonText: String = "اطرح السؤال ومرّر الهاتف",
     onAsk: (GameQuestion) -> Unit,
 ) {
     var category by remember { mutableStateOf(QuestionCategory.NATIONALITY) }
@@ -1163,17 +1176,17 @@ private fun QuestionBuilder(
             else -> Unit
         }
 
-        if (question != null && target != null) {
+        if (question != null && targetName != null) {
             Text(
-                text = "سؤالك إلى ${target.name}: ${question.textAr}",
+                text = "سؤالك إلى $targetName: ${question.textAr}",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.secondary,
             )
         }
         PrimaryAction(
-            text = "اطرح السؤال ومرّر الهاتف",
-            enabled = question != null && target != null,
+            text = askButtonText,
+            enabled = question != null && targetName != null,
         ) {
             val built = question
             if (built != null) onAsk(built)
@@ -1449,7 +1462,7 @@ private fun TurnScreen(viewModel: GameViewModel, state: GameUiState) {
 
         when (mode) {
             TurnMode.QUESTION -> SectionCard("منشئ السؤال") {
-                QuestionBuilder(viewModel, target) { question ->
+                QuestionBuilder(viewModel, target?.name) { question ->
                     val askTarget = target
                     if (askTarget != null) viewModel.askQuestion(askTarget.id, question)
                 }

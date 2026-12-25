@@ -1,13 +1,16 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 // محرك نقي بلغة Kotlin: لا يعتمد على Android إطلاقًا، ويمكن اختباره على JVM مباشرة.
+// التسلسل JSON لبروتوكول الشبكة المحلية فقط، وهو مكتبة Kotlin خالصة أيضًا.
 kotlin {
     jvmToolchain(17)
 }
 
 dependencies {
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }
 

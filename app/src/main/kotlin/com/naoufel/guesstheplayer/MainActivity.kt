@@ -113,7 +113,7 @@ class MainActivity : ComponentActivity() {
 
                     is DeckLoadState.Ready -> {
                         val viewModel: GameViewModel = viewModel(
-                            factory = GameViewModelFactory(current.deck),
+                            factory = GameViewModelFactory(current.deck, applicationContext),
                         )
                         GuessThePlayerApp(viewModel)
                     }

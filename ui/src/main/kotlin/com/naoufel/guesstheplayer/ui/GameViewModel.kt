@@ -1,5 +1,6 @@
 package com.naoufel.guesstheplayer.ui
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.naoufel.guesstheplayer.engine.Answer
@@ -9,6 +10,8 @@ import com.naoufel.guesstheplayer.engine.GamePhase
 import com.naoufel.guesstheplayer.engine.GameQuestion
 import com.naoufel.guesstheplayer.engine.GameState
 import com.naoufel.guesstheplayer.engine.GuessRecord
+import com.naoufel.guesstheplayer.engine.LanClientMessage
+import com.naoufel.guesstheplayer.engine.LanCodec
 import com.naoufel.guesstheplayer.engine.normalizeForSearch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,6 +31,7 @@ enum class AppScreen {
     HAND_BACK_TO_ASKER,
     AFTER_ANSWER,
     ROUND_END,
+    LAN,
 }
 
 data class GameUiState(
@@ -44,7 +48,14 @@ data class GameUiState(
  * نموذج العرض: يحتفظ بمحرك اللعبة وينشر حالته عبر StateFlow.
  * شاشات «مرّر الهاتف» جزء من الحالة حتى لا تظهر بطاقة أي لاعب لغيره.
  */
-class GameViewModel(private val deck: List<Footballer>) : ViewModel() {
+class GameViewModel(
+    private val deck: List<Footballer>,
+    appContext: Context? = null,
+) : ViewModel() {
+
+    /** جلسة اللعب عبر الشبكة المحلية (مضيف أو عميل)، منفصلة عن وضع هاتف واحد. */
+    val lanSession: LanSession = LanSession(deck, appContext)
+    val lanState: StateFlow<LanUiState> = lanSession.state
 
     private var engine: GameEngine? = null
 
@@ -249,6 +260,66 @@ class GameViewModel(private val deck: List<Footballer>) : ViewModel() {
         }
     }
 
+
+    // ------------------------------------------------------------------
+    // اللعب عبر الشبكة المحلية LAN
+    // ------------------------------------------------------------------
+
+    fun openLan() {
+        _uiState.update { it.copy(screen = AppScreen.LAN, message = null) }
+        lanSession.startDiscovery()
+    }
+
+    fun closeLanSetup() {
+        lanSession.stopDiscovery()
+        _uiState.update { it.copy(screen = AppScreen.HOME, message = null) }
+    }
+
+    fun lanCreateRoom(name: String) {
+        lanSession.stopDiscovery()
+        lanSession.startHosting(name)
+    }
+
+    fun lanJoinRoom(name: String, ip: String, port: Int, code: String) {
+        lanSession.stopDiscovery()
+        lanSession.joinRoom(name, ip, port, code)
+    }
+
+    /** يوجّه فعل شبكة إلى المضيف محليًا أو عبر الاتصال، بحسب دور هذا الهاتف. */
+    fun lanAction(message: LanClientMessage) {
+        when (lanSession.state.value.mode) {
+            LanMode.HOST -> lanSession.hostAction(message)
+            LanMode.CLIENT -> lanSession.clientAction(message)
+            LanMode.NONE -> Unit
+        }
+    }
+
+    fun lanAsk(targetId: Int, question: GameQuestion) {
+        val (type, value) = LanCodec.encodeQuestion(question)
+        lanAction(
+            LanClientMessage(
+                type = "ask",
+                targetId = targetId,
+                questionType = type,
+                questionValue = value,
+            ),
+        )
+    }
+
+    fun lanLeaveOrClose() {
+        when (lanSession.state.value.mode) {
+            LanMode.HOST -> lanSession.closeRoom()
+            LanMode.CLIENT -> lanSession.leaveRoom()
+            LanMode.NONE -> Unit
+        }
+        lanSession.startDiscovery()
+    }
+
+    override fun onCleared() {
+        lanSession.dispose()
+        super.onCleared()
+    }
+
     fun clearMessage() {
         _uiState.update { it.copy(message = null) }
     }
@@ -287,12 +358,15 @@ class GameViewModel(private val deck: List<Footballer>) : ViewModel() {
     }
 }
 
-class GameViewModelFactory(private val deck: List<Footballer>) : ViewModelProvider.Factory {
+class GameViewModelFactory(
+    private val deck: List<Footballer>,
+    private val appContext: Context? = null,
+) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         require(modelClass.isAssignableFrom(GameViewModel::class.java)) {
             "نموذج عرض غير معروف: ${modelClass.name}"
         }
-        return GameViewModel(deck) as T
+        return GameViewModel(deck, appContext) as T
     }
 }
