@@ -10,7 +10,8 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.kotlinx.serialization.json)
+    // api: وحدتا ui/app تستعملان أنواع البروتوكول الموسومة بـ @Serializable.
+    api(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }
 
