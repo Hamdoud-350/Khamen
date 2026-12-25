@@ -163,6 +163,23 @@ class GameEngineTest {
         assertEquals("هل يلعب حاليًا في ليفربول؟", record.question.textAr)
     }
 
+    @Test
+    fun `undo last answer returns the same question to awaiting answer`() {
+        val engine = twoPlayerGame()
+        engine.askQuestion(targetId = 1, GameQuestion.Retired(false))
+        engine.answerQuestion(Answer.YES)
+        val pending = engine.undoLastAnswer()
+        assertEquals(null, pending.answer)
+        assertEquals(TurnStage.AWAITING_ANSWER, engine.state.stage)
+        assertEquals(pending, engine.state.pendingQuestion)
+        // يجيب صاحب البطاقة من جديد، ثم ينتهي الدور كالمعتاد.
+        engine.answerQuestion(Answer.NO)
+        engine.endTurn()
+        assertEquals("سارة", engine.state.currentPlayer.name)
+        // بعد إنهاء الدور لا تراجع عن إجابة الدور السابق.
+        assertThrows<IllegalStateException> { engine.undoLastAnswer() }
+    }
+
     // ---------- التخمين والنقاط والمحاولات ----------
 
     @Test

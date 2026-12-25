@@ -176,6 +176,18 @@ class GameViewModel(private val deck: List<Footballer>) : ViewModel() {
     }
 
     /**
+     * ضغط المجيب زر إجابة خاطئًا: نمسح الإجابة ونعيد الهاتف إليه عبر شاشة
+     * التسليم، فلا يغيّر السائل الإجابة بنفسه.
+     */
+    fun undoAnswer() {
+        val current = engine ?: return
+        runEngineAction {
+            current.undoLastAnswer()
+            publish(current, AppScreen.HAND_TO_ANSWER)
+        }
+    }
+
+    /**
      * يخمّن اللاعب الحالي بطاقة هدف يختاره. متاح قبل طرح السؤال وبعد سماع
      * الإجابة، أي في أي وقت لا يوجد فيه سؤال بانتظار الإجابة.
      */

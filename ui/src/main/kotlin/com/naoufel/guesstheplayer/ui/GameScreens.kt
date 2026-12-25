@@ -284,6 +284,49 @@ private fun PlayerAvatar(name: String, index: Int, modifier: Modifier = Modifier
     }
 }
 
+/**
+ * شريط دور ثابت أعلى شاشات اللعب: لون اللاعب وحرفه واسمه ورقم الجولة،
+ * حتى يعرف الجميع بلمحة لمن الدور الآن من دون قراءة الشاشة كلها.
+ */
+@Composable
+private fun TurnBanner(game: GameState, stageText: String) {
+    val current = game.currentPlayer
+    val color = PlayerColors[current.id.mod(PlayerColors.size)]
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .border(2.dp, color, RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        PlayerAvatar(current.name, current.id)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = "دور ${current.name}",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                text = stageText,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "الجولة ${game.roundNumber}",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            AttemptsBalls(current.attemptsLeft)
+        }
+    }
+}
+
 @Composable
 private fun MissingGame(viewModel: GameViewModel) {
     ScreenColumn {
@@ -298,6 +341,7 @@ private fun HandPhoneScreen(
     playerName: String,
     instruction: String,
     buttonText: String,
+    playerIndex: Int = 0,
     onReady: () -> Unit,
 ) {
     ScreenColumn {
@@ -308,6 +352,7 @@ private fun HandPhoneScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("📱", fontSize = 56.sp)
+            PlayerAvatar(playerName, playerIndex)
             Text(
                 text = "مرّر الهاتف إلى",
                 style = MaterialTheme.typography.titleMedium,
@@ -327,6 +372,14 @@ private fun HandPhoneScreen(
                 textAlign = TextAlign.Center,
             )
         }
+        Text(
+            text = "🔒 السؤال والإجابة السابقان مخفيان في هذه الشاشة، " +
+                "ولا تظهر أي بطاقة سرية قبل أن يؤكد صاحبها استلام الهاتف.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Spacer(Modifier.height(16.dp))
         PrimaryAction(buttonText, onClick = onReady)
     }
@@ -530,6 +583,7 @@ private fun HandToRevealScreen(viewModel: GameViewModel, state: GameUiState) {
         instruction = "سترى بطاقتك السرية في الجولة ${game.roundNumber}. " +
             "تأكد أن لا أحد ينظر إلى الشاشة غيرك.",
         buttonText = "أنا ${player.name}، أرني بطاقتي",
+        playerIndex = player.id,
         onReady = viewModel::revealReady,
     )
 }
@@ -638,6 +692,7 @@ private fun HandToTurnScreen(viewModel: GameViewModel, state: GameUiState) {
         instruction = "حان دورك في الجولة ${game.roundNumber}: " +
             "اطرح سؤالًا على لاعب آخر، أو خمّن بطاقته إن كنت واثقًا.",
         buttonText = "أنا ${current.name}، ابدأ دوري",
+        playerIndex = current.id,
         onReady = viewModel::turnReady,
     )
 }
@@ -907,6 +962,43 @@ private fun QuestionBuilder(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        // قوالب سريعة للأسئلة الأكثر استعمالًا: لمسة واحدة تجهّز السؤال،
+        // ثم يبقى زر «اطرح السؤال» للتأكيد حتى لا يُرسل بالخطأ.
+        Text(
+            text = "أسئلة سريعة",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ChoiceChip("هل هو مهاجم؟", false) {
+                category = QuestionCategory.POSITION
+                selectedPosition = Position.FORWARD
+            }
+            ChoiceChip("هل هو مدافع؟", false) {
+                category = QuestionCategory.POSITION
+                selectedPosition = Position.DEFENDER
+            }
+            ChoiceChip("هل اعتزل؟", false) {
+                category = QuestionCategory.RETIRED
+                retiredValue = true
+            }
+            ChoiceChip("هل ما زال يلعب؟", false) {
+                category = QuestionCategory.RETIRED
+                retiredValue = false
+            }
+            ChoiceChip("هل قدمه اليسرى؟", false) {
+                category = QuestionCategory.FOOT
+                selectedFoot = Foot.LEFT
+            }
+            ChoiceChip("هل عمره بين 20 و30؟", false) {
+                category = QuestionCategory.AGE
+                minAgeText = "20"
+                maxAgeText = "30"
+            }
+        }
         Text(
             text = "اختر نوع السؤال",
             style = MaterialTheme.typography.titleSmall,
@@ -1101,6 +1193,7 @@ private fun GuessSection(
     var selected by remember(game.roundNumber, current.id) {
         mutableStateOf<Footballer?>(null)
     }
+    var confirmingGuess by remember(game.roundNumber, current.id) { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(
@@ -1197,16 +1290,37 @@ private fun GuessSection(
             )
         }
         PrimaryAction(
-            text = "تأكيد التخمين",
+            text = "🎯 تأكيد التخمين",
             enabled = chosen != null && target != null && current.attemptsLeft > 0,
         ) {
-            val guessTarget = target
-            val guessFootballer = selected
-            if (guessTarget != null && guessFootballer != null) {
-                viewModel.guess(guessTarget.id, guessFootballer)
-                query = ""
-                selected = null
-            }
+            confirmingGuess = true
+        }
+
+        // تأكيد أخير قبل استهلاك محاولة، حتى لا تضيع محاولة بلمسة خاطئة.
+        if (confirmingGuess && chosen != null && target != null) {
+            AlertDialog(
+                onDismissRequest = { confirmingGuess = false },
+                title = { Text("تأكيد التخمين") },
+                text = {
+                    Text(
+                        "ستخمّن أن بطاقة ${target.name} هي ${chosen.nameAr} " +
+                            "(${chosen.nameEn}). سيستهلك هذا محاولة من محاولاتك " +
+                            "الثلاث، وتبقى لك ${current.attemptsLeft - 1} بعدها. " +
+                            "هل أنت متأكد؟",
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        confirmingGuess = false
+                        viewModel.guess(target.id, chosen)
+                        query = ""
+                        selected = null
+                    }) { Text("نعم، خمّن") }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmingGuess = false }) { Text("تراجع") }
+                },
+            )
         }
     }
 }
@@ -1277,23 +1391,11 @@ private fun TurnScreen(viewModel: GameViewModel, state: GameUiState) {
     var mode by remember(game.roundNumber, current.id) { mutableStateOf(TurnMode.QUESTION) }
 
     ScreenColumn {
-        ScreenTitle(
-            title = "دور ${current.name}",
-            subtitle = "الجولة ${game.roundNumber} — اطرح سؤالًا واحدًا، " +
-                "أو خمّن بطاقة لاعب آخر قبل السؤال إن كنت واثقًا.",
+        TurnBanner(
+            game,
+            "اطرح سؤالًا واحدًا، أو خمّن بطاقة لاعب آخر قبل السؤال إن كنت واثقًا. " +
+                "محاولات التخمين المتبقية: ${current.attemptsLeft}",
         )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AttemptsBalls(current.attemptsLeft)
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "محاولات التخمين المتبقية: ${current.attemptsLeft}",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
 
         PlayersStatusCard(game)
 
@@ -1384,6 +1486,7 @@ private fun HandToAnswerScreen(viewModel: GameViewModel, state: GameUiState) {
         instruction = "طرح عليك ${asker?.name ?: "أحد اللاعبين"} سؤالًا عن بطاقتك السرية، " +
             "وعليك الإجابة عنه بنفسك.",
         buttonText = "أنا ${target.name}، أرني السؤال",
+        playerIndex = target.id,
         onReady = viewModel::answerReady,
     )
 }
@@ -1442,7 +1545,17 @@ private fun AnswerScreen(viewModel: GameViewModel, state: GameUiState) {
             )
         }
 
-        PrimaryAction("نعم") { viewModel.answerQuestion(Answer.YES) }
+        // أزرار إجابة كبيرة بلمسة واحدة، مع تذكير بأن التراجع ممكن قبل إنهاء الدور.
+        Button(
+            onClick = { viewModel.answerQuestion(Answer.YES) },
+            modifier = Modifier.fillMaxWidth().height(68.dp),
+        ) {
+            Text(
+                "✓ نعم",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+        }
         OutlinedButton(
             onClick = { viewModel.answerQuestion(Answer.NO) },
             colors = ButtonDefaults.outlinedButtonColors(
@@ -1450,11 +1563,32 @@ private fun AnswerScreen(viewModel: GameViewModel, state: GameUiState) {
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(54.dp),
+                .height(68.dp),
         ) {
-            Text("لا", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "✕ لا",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
         }
-        SecondaryAction("لست متأكدًا") { viewModel.answerQuestion(Answer.NOT_SURE) }
+        OutlinedButton(
+            onClick = { viewModel.answerQuestion(Answer.NOT_SURE) },
+            modifier = Modifier.fillMaxWidth().height(68.dp),
+        ) {
+            Text(
+                "؟ لست متأكدًا",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+        Text(
+            text = "ضغطت زرًا خاطئًا؟ يمكن التراجع عن الإجابة من شاشة السائل " +
+                "قبل أن ينهي دوره، وسيعود الهاتف إليك لتجيب من جديد.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -1476,6 +1610,7 @@ private fun HandBackToAskerScreen(viewModel: GameViewModel, state: GameUiState) 
         instruction = "وصلت الإجابة عن سؤالك. يمكنك الآن تخمين البطاقة " +
             "إن أصبحت واثقًا، أو إنهاء دورك.",
         buttonText = "أنا ${asker.name}، أرني الإجابة",
+        playerIndex = asker.id,
         onReady = viewModel::askerReady,
     )
 }
@@ -1497,9 +1632,10 @@ private fun AfterAnswerScreen(viewModel: GameViewModel, state: GameUiState) {
     val target = targets.firstOrNull { it.id == selectedTargetId } ?: targets.firstOrNull()
 
     ScreenColumn {
-        ScreenTitle(
-            title = "الإجابة وصلت يا ${current.name}",
-            subtitle = "خمّن البطاقة الآن إن كنت واثقًا، أو أنهِ دورك لينتقل اللعب إلى غيرك.",
+        TurnBanner(
+            game,
+            "وصلت الإجابة. خمّن البطاقة الآن إن كنت واثقًا، " +
+                "أو اضغط «انتهى دوري» لينتقل اللعب إلى غيرك.",
         )
 
         Card(
@@ -1543,7 +1679,10 @@ private fun AfterAnswerScreen(viewModel: GameViewModel, state: GameUiState) {
             GuessSection(viewModel, game, target)
         }
 
-        SecondaryAction("إنهاء الدور") { viewModel.endTurn() }
+        PrimaryAction("انتهى دوري ← مرّر الهاتف") { viewModel.endTurn() }
+        SecondaryAction("↩ ضغط المجيب زرًا خاطئًا؟ تراجع عن الإجابة") {
+            viewModel.undoAnswer()
+        }
         HistoryCard(game)
     }
 }

@@ -64,6 +64,26 @@ class GameEngine private constructor(initialState: GameState) {
     }
 
     /**
+     * يتراجع عن آخر إجابة إذا ضغط صاحب البطاقة زرًا خاطئًا، فيعود السؤال
+     * نفسه بانتظار إجابته. متاح فقط قبل إنهاء الدور، حتى لا تتغير إجابة
+     * بُني عليها دور لاحق.
+     */
+    fun undoLastAnswer(): QuestionRecord {
+        check(state.phase == GamePhase.IN_PROGRESS) { "انتهت الجولة" }
+        check(state.stage == TurnStage.AFTER_ANSWER) {
+            "لا توجد إجابة يمكن التراجع عنها الآن"
+        }
+        val last = state.questions.lastOrNull()?.takeIf { it.answer != null }
+            ?: throw IllegalStateException("لا توجد إجابة يمكن التراجع عنها الآن")
+        val pending = last.copy(answer = null)
+        state = state.copy(
+            questions = state.questions.dropLast(1) + pending,
+            stage = TurnStage.AWAITING_ANSWER,
+        )
+        return pending
+    }
+
+    /**
      * يخمّن [guesserId] هوية بطاقة [targetId].
      *
      * التخمين مسموح في أي وقت ما عدا أثناء انتظار إجابة عن سؤال مطروح،
