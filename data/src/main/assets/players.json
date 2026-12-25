@@ -1,0 +1,5825 @@
+{
+  "meta": {
+    "title": "Guess the Player — footballers database",
+    "version": 1,
+    "createdAt": "2026-12-25",
+    "author": "Naoufel 2 Qwen",
+    "count": 180,
+    "positions": [
+      "GK",
+      "DF",
+      "MF",
+      "FW"
+    ],
+    "notes": [
+      "clubs: newest first. currentClub is that player's club now (clubs[0]); null for a retired player, and null for an active player whose current club is not confirmed (such a record has verify:true, and clubs[0] is the last known club).",
+      "leagues: newest first, distinct.",
+      "foot: left | right | both | null (null = not confirmed; the record then has verify:true).",
+      "trophies: senior honours won with a club or national team; names from meta.trophyVocabulary.",
+      "verify: true = this record contains at least one item to double-check before release (mostly currentClub/leagues of active players, current as of late 2025).",
+      "No logos and no player photos. Facts only; nothing invented — uncertain items are flagged with verify:true."
+    ],
+    "trophyVocabulary": [
+      "FIFA World Cup",
+      "UEFA Champions League",
+      "UEFA Europa League",
+      "UEFA Europa Conference League",
+      "UEFA Euro",
+      "Copa América",
+      "AFCON",
+      "AFC Asian Cup",
+      "Olympic Gold",
+      "UEFA Nations League",
+      "Ballon d'Or",
+      "FIFA Club World Cup",
+      "Intercontinental Cup",
+      "Copa Libertadores",
+      "Premier League",
+      "La Liga",
+      "Serie A",
+      "Bundesliga",
+      "Ligue 1",
+      "Eredivisie",
+      "Primeira Liga",
+      "Saudi Pro League",
+      "MLS",
+      "Süper Lig",
+      "Scottish Premiership",
+      "Qatar Stars League",
+      "CAF Player of the Year",
+      "Coupe de France"
+    ],
+    "sources": "Compiled from general football knowledge; verify:true marks items that need checking."
+  },
+  "players": [
+    {
+      "id": "riyad-mahrez",
+      "nameAr": "رياض محرز",
+      "nameEn": "Riyad Mahrez",
+      "aliases": [
+        "Mahrez",
+        "Riyad",
+        "محرز"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "Al-Ahli",
+      "clubs": [
+        "Al-Ahli",
+        "Manchester City",
+        "Leicester City",
+        "Le Havre"
+      ],
+      "leagues": [
+        "Saudi Pro League",
+        "Premier League"
+      ],
+      "birthYear": 1991,
+      "foot": "left",
+      "trophies": [
+        "AFCON",
+        "Premier League",
+        "UEFA Champions League",
+        "CAF Player of the Year"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "yacine-brahimi",
+      "nameAr": "ياسين براهيمي",
+      "nameEn": "Yacine Brahimi",
+      "aliases": [
+        "Brahimi",
+        "براهيمي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Al-Gharafa",
+      "clubs": [
+        "Al-Gharafa",
+        "Al-Rayyan",
+        "Porto",
+        "Granada",
+        "Rennes"
+      ],
+      "leagues": [
+        "Qatar Stars League",
+        "Primeira Liga",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1990,
+      "foot": "left",
+      "trophies": [
+        "Primeira Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ismael-bennacer",
+      "nameAr": "إسماعيل بن ناصر",
+      "nameEn": "Ismaël Bennacer",
+      "aliases": [
+        "Bennacer",
+        "بن ناصر"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "AC Milan",
+      "clubs": [
+        "AC Milan",
+        "Marseille",
+        "Empoli",
+        "Arsenal"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1",
+        "Premier League"
+      ],
+      "birthYear": 1997,
+      "foot": "left",
+      "trophies": [
+        "Serie A",
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "sofiane-feghouli",
+      "nameAr": "سفيان فيغولي",
+      "nameEn": "Sofiane Feghouli",
+      "aliases": [
+        "Feghouli",
+        "فيغولي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Galatasaray",
+      "clubs": [
+        "Galatasaray",
+        "West Ham United",
+        "Valencia",
+        "Almería",
+        "Grenoble"
+      ],
+      "leagues": [
+        "Süper Lig",
+        "Premier League",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1989,
+      "foot": "left",
+      "trophies": [
+        "Süper Lig"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "islam-slimani",
+      "nameAr": "إسلام سليماني",
+      "nameEn": "Islam Slimani",
+      "aliases": [
+        "Slimani",
+        "سليماني"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "KV Mechelen",
+      "clubs": [
+        "KV Mechelen",
+        "Coritiba",
+        "Anderlecht",
+        "Brest",
+        "Lyon",
+        "Monaco",
+        "Newcastle United",
+        "Leicester City",
+        "Sporting CP"
+      ],
+      "leagues": [
+        "Belgian Pro League",
+        "Brasileirão",
+        "Ligue 1",
+        "Premier League",
+        "Primeira Liga"
+      ],
+      "birthYear": 1988,
+      "foot": "right",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "baghdad-bounedjah",
+      "nameAr": "بغداد بونجاح",
+      "nameEn": "Baghdad Bounedjah",
+      "aliases": [
+        "Bounedjah",
+        "بونجاح"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "Al Sadd",
+      "clubs": [
+        "Al Sadd",
+        "Étoile du Sahel",
+        "USM El Harrach"
+      ],
+      "leagues": [
+        "Qatar Stars League",
+        "Tunisian Ligue Professionnelle 1"
+      ],
+      "birthYear": 1991,
+      "foot": "right",
+      "trophies": [
+        "Qatar Stars League",
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "aissa-mandi",
+      "nameAr": "عيسى ماندي",
+      "nameEn": "Aïssa Mandi",
+      "aliases": [
+        "Mandi",
+        "ماندي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": "Villarreal",
+      "clubs": [
+        "Villarreal",
+        "Real Betis",
+        "Reims"
+      ],
+      "leagues": [
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1991,
+      "foot": "right",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ramy-bensebaini",
+      "nameAr": "رامي بن سبعيني",
+      "nameEn": "Ramy Bensebaini",
+      "aliases": [
+        "Bensebaini",
+        "بن سبعيني"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": "Borussia Dortmund",
+      "clubs": [
+        "Borussia Dortmund",
+        "Borussia Mönchengladbach",
+        "Rennes",
+        "Montpellier",
+        "Paradou AC"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Ligue 1"
+      ],
+      "birthYear": 1995,
+      "foot": "left",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "youcef-atal",
+      "nameAr": "يوسف عطال",
+      "nameEn": "Youcef Atal",
+      "aliases": [
+        "Atal",
+        "عطال"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": "OGC Nice",
+      "clubs": [
+        "OGC Nice",
+        "KV Kortrijk",
+        "Paradou AC"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Belgian Pro League"
+      ],
+      "birthYear": 1996,
+      "foot": "right",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "said-benrahma",
+      "nameAr": "سعيد بن رحمة",
+      "nameEn": "Saïd Benrahma",
+      "aliases": [
+        "Benrahma",
+        "بن رحمة"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "OGC Nice",
+      "clubs": [
+        "OGC Nice",
+        "Lyon",
+        "West Ham United",
+        "Brentford"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League"
+      ],
+      "birthYear": 1995,
+      "foot": "left",
+      "trophies": [
+        "UEFA Europa Conference League",
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "amine-gouiri",
+      "nameAr": "أمين غويري",
+      "nameEn": "Amine Gouiri",
+      "aliases": [
+        "Gouiri",
+        "غويري"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "Olympique de Marseille",
+      "clubs": [
+        "Olympique de Marseille",
+        "Rennes",
+        "OGC Nice",
+        "Lyon"
+      ],
+      "leagues": [
+        "Ligue 1"
+      ],
+      "birthYear": 2000,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "houssem-aouar",
+      "nameAr": "حسام عوار",
+      "nameEn": "Houssem Aouar",
+      "aliases": [
+        "Aouar",
+        "عوار"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Al-Ittihad",
+      "clubs": [
+        "Al-Ittihad",
+        "Roma",
+        "Lyon"
+      ],
+      "leagues": [
+        "Saudi Pro League",
+        "Serie A",
+        "Ligue 1"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "fares-chaibi",
+      "nameAr": "فارس شايبي",
+      "nameEn": "Farès Chaïbi",
+      "aliases": [
+        "Chaibi",
+        "شايبي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Eintracht Frankfurt",
+      "clubs": [
+        "Eintracht Frankfurt",
+        "Toulouse"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Ligue 1"
+      ],
+      "birthYear": 2002,
+      "foot": "left",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ibrahim-maza",
+      "nameAr": "إبراهيم مازا",
+      "nameEn": "Ibrahim Maza",
+      "aliases": [
+        "Maza",
+        "مازا"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Bayer 04 Leverkusen",
+      "clubs": [
+        "Bayer 04 Leverkusen",
+        "Hertha BSC"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "2. Bundesliga"
+      ],
+      "birthYear": 2005,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "rayan-ait-nouri",
+      "nameAr": "ريان آيت نوري",
+      "nameEn": "Rayan Aït-Nouri",
+      "aliases": [
+        "Ait-Nouri",
+        "آيت نوري"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": "Manchester City",
+      "clubs": [
+        "Manchester City",
+        "Wolverhampton Wanderers",
+        "Angers SCO"
+      ],
+      "leagues": [
+        "Premier League",
+        "Ligue 1"
+      ],
+      "birthYear": 2001,
+      "foot": "left",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "hicham-boudaoui",
+      "nameAr": "هشام بوداوي",
+      "nameEn": "Hicham Boudaoui",
+      "aliases": [
+        "Boudaoui",
+        "بوداوي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "OGC Nice",
+      "clubs": [
+        "OGC Nice",
+        "Paradou AC"
+      ],
+      "leagues": [
+        "Ligue 1"
+      ],
+      "birthYear": 1999,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ramiz-zerrouki",
+      "nameAr": "رامز زروقي",
+      "nameEn": "Ramiz Zerrouki",
+      "aliases": [
+        "Zerrouki",
+        "زروقي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Feyenoord",
+      "clubs": [
+        "Feyenoord",
+        "FC Twente"
+      ],
+      "leagues": [
+        "Eredivisie"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "Eredivisie"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "faouzi-ghoulam",
+      "nameAr": "فوزي غلام",
+      "nameEn": "Faouzi Ghoulam",
+      "aliases": [
+        "Ghoulam",
+        "غلام"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Napoli",
+        "Saint-Étienne"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1"
+      ],
+      "birthYear": 1991,
+      "foot": "left",
+      "trophies": [
+        "Serie A",
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "nabil-bentaleb",
+      "nameAr": "نابيل بن طالب",
+      "nameEn": "Nabil Bentaleb",
+      "aliases": [
+        "Bentaleb",
+        "بن طالب"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Lille",
+      "clubs": [
+        "Lille",
+        "Angers",
+        "Schalke 04",
+        "Tottenham Hotspur",
+        "Newcastle United"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Bundesliga",
+        "Premier League"
+      ],
+      "birthYear": 1994,
+      "foot": "left",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "yacine-adli",
+      "nameAr": "ياسين عدلي",
+      "nameEn": "Yacine Adli",
+      "aliases": [
+        "Adli",
+        "عدلي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Fiorentina",
+      "clubs": [
+        "Fiorentina",
+        "AC Milan",
+        "Bordeaux",
+        "Paris Saint-Germain"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1"
+      ],
+      "birthYear": 2000,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "wahbi-khazri",
+      "nameAr": "وهبي الخزري",
+      "nameEn": "Wahbi Khazri",
+      "aliases": [
+        "Khazri",
+        "الخزري"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": "Montpellier HSC",
+      "clubs": [
+        "Montpellier HSC",
+        "Saint-Étienne",
+        "Rennes",
+        "Sunderland",
+        "Bastia"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League"
+      ],
+      "birthYear": 1991,
+      "foot": "right",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ryad-boudebouz",
+      "nameAr": "رياض بودبوز",
+      "nameEn": "Ryad Boudebouz",
+      "aliases": [
+        "Boudebouz",
+        "بودبوز"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Montpellier HSC",
+        "Saint-Étienne",
+        "Real Betis",
+        "Sochaux"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "La Liga"
+      ],
+      "birthYear": 1990,
+      "foot": "left",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "el-arbi-hillel-soudani",
+      "nameAr": "العربي هلال سوداني",
+      "nameEn": "El Arbi Hillel Soudani",
+      "aliases": [
+        "Soudani",
+        "سوداني"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Dinamo Zagreb",
+        "Nottingham Forest",
+        "Olympiacos"
+      ],
+      "leagues": [
+        "Croatian First League",
+        "EFL Championship",
+        "Super League Greece"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "youcef-belaili",
+      "nameAr": "يوسف بلايلي",
+      "nameEn": "Youcef Belaïli",
+      "aliases": [
+        "Belaili",
+        "بلايلي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Espérance",
+        "Brest",
+        "Angers",
+        "Montpellier HSC"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Tunisian Ligue Professionnelle 1"
+      ],
+      "birthYear": 1992,
+      "foot": "left",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "rabah-madjer",
+      "nameAr": "رابح ماجر",
+      "nameEn": "Rabah Madjer",
+      "aliases": [
+        "Madjer",
+        "ماجر"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Porto",
+        "Valencia"
+      ],
+      "leagues": [
+        "Primeira Liga",
+        "La Liga"
+      ],
+      "birthYear": 1958,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "Intercontinental Cup",
+        "Primeira Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "lakhdar-belloumi",
+      "nameAr": "لخضر بلومي",
+      "nameEn": "Lakhdar Belloumi",
+      "aliases": [
+        "Belloumi",
+        "بلومي"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "MC Alger",
+        "GC Mascara"
+      ],
+      "leagues": [
+        "Ligue Professionnelle 1"
+      ],
+      "birthYear": 1958,
+      "foot": null,
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "mustapha-dahleb",
+      "nameAr": "مصطفى دحلب",
+      "nameEn": "Mustapha Dahleb",
+      "aliases": [
+        "Dahleb",
+        "دحلب"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Paris Saint-Germain",
+        "CS Sedan"
+      ],
+      "leagues": [
+        "Ligue 1"
+      ],
+      "birthYear": 1952,
+      "foot": null,
+      "trophies": [
+        "Coupe de France"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "ali-benarbia",
+      "nameAr": "علي بن عربية",
+      "nameEn": "Ali Benarbia",
+      "aliases": [
+        "Benarbia",
+        "بن عربية"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Manchester City",
+        "Bordeaux",
+        "Monaco",
+        "Paris Saint-Germain"
+      ],
+      "leagues": [
+        "Premier League",
+        "Ligue 1"
+      ],
+      "birthYear": 1968,
+      "foot": null,
+      "trophies": [],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "madjid-bougherra",
+      "nameAr": "مجيد بوغرة",
+      "nameEn": "Madjid Bougherra",
+      "aliases": [
+        "Bougherra",
+        "بوغرة"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Rangers",
+        "Charlton Athletic",
+        "Queens Park Rangers",
+        "Al-Fujairah"
+      ],
+      "leagues": [
+        "Scottish Premiership",
+        "Premier League",
+        "UAE Pro League"
+      ],
+      "birthYear": 1982,
+      "foot": "right",
+      "trophies": [
+        "Scottish Premiership"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "nadir-belhadj",
+      "nameAr": "نذير بلحاج",
+      "nameEn": "Nadir Belhadj",
+      "aliases": [
+        "Belhadj",
+        "بلحاج"
+      ],
+      "nationality": "Algeria",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Portsmouth",
+        "Lens",
+        "Lyon",
+        "Al-Sadd"
+      ],
+      "leagues": [
+        "Premier League",
+        "Ligue 1",
+        "Qatar Stars League"
+      ],
+      "birthYear": 1982,
+      "foot": "left",
+      "trophies": [],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "pele",
+      "nameAr": "بيليه",
+      "nameEn": "Pelé",
+      "aliases": [
+        "Pele",
+        "بيليه"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Santos",
+        "New York Cosmos"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "NASL"
+      ],
+      "birthYear": 1940,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Copa Libertadores",
+        "Intercontinental Cup"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "diego-maradona",
+      "nameAr": "دييغو مارادونا",
+      "nameEn": "Diego Maradona",
+      "aliases": [
+        "Maradona",
+        "مارادونا"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Argentinos Juniors",
+        "Boca Juniors",
+        "Barcelona",
+        "Napoli",
+        "Sevilla",
+        "Newell's Old Boys"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "La Liga",
+        "Serie A"
+      ],
+      "birthYear": 1960,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "Serie A",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "johan-cruyff",
+      "nameAr": "يوهان كرويف",
+      "nameEn": "Johan Cruyff",
+      "aliases": [
+        "Cruyff",
+        "كرويف"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Ajax",
+        "Barcelona",
+        "Feyenoord"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "La Liga"
+      ],
+      "birthYear": 1947,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "La Liga",
+        "Eredivisie"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "franz-beckenbauer",
+      "nameAr": "فرانتس بكنباور",
+      "nameEn": "Franz Beckenbauer",
+      "aliases": [
+        "Beckenbauer",
+        "بكنباور"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Bayern Munich",
+        "New York Cosmos",
+        "Hamburger SV"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "NASL"
+      ],
+      "birthYear": 1945,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "Ballon d'Or",
+        "UEFA Champions League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "zinedine-zidane",
+      "nameAr": "زين الدين زيدان",
+      "nameEn": "Zinedine Zidane",
+      "aliases": [
+        "Zidane",
+        "Zizou",
+        "زيدان"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Cannes",
+        "Bordeaux",
+        "Juventus",
+        "Real Madrid"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Serie A",
+        "La Liga"
+      ],
+      "birthYear": 1972,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "Ballon d'Or",
+        "UEFA Champions League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "ronaldo-nazario",
+      "nameAr": "رونالدو نازاريو",
+      "nameEn": "Ronaldo Nazário",
+      "aliases": [
+        "Ronaldo",
+        "Ronaldo Fenomeno",
+        "رونالدو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Cruzeiro",
+        "PSV",
+        "Barcelona",
+        "Inter",
+        "Real Madrid",
+        "Milan",
+        "Corinthians"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Eredivisie",
+        "La Liga",
+        "Serie A"
+      ],
+      "birthYear": 1976,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Ballon d'Or",
+        "Copa América",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "ronaldinho",
+      "nameAr": "رونالدينيو",
+      "nameEn": "Ronaldinho",
+      "aliases": [
+        "Ronaldinho Gaucho",
+        "رونالدينيو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Grêmio",
+        "Paris Saint-Germain",
+        "Barcelona",
+        "Milan",
+        "Flamengo",
+        "Atlético Mineiro",
+        "Querétaro",
+        "Fluminense"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Ligue 1",
+        "La Liga",
+        "Serie A",
+        "Liga MX"
+      ],
+      "birthYear": 1980,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "Copa Libertadores"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "eusebio",
+      "nameAr": "أوزيبيو",
+      "nameEn": "Eusébio",
+      "aliases": [
+        "Eusebio",
+        "أوزيبيو"
+      ],
+      "nationality": "Portugal",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Benfica"
+      ],
+      "leagues": [
+        "Primeira Liga"
+      ],
+      "birthYear": 1942,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "Primeira Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "luis-figo",
+      "nameAr": "لويس فيغو",
+      "nameEn": "Luís Figo",
+      "aliases": [
+        "Figo",
+        "فيغو"
+      ],
+      "nationality": "Portugal",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Sporting CP",
+        "Barcelona",
+        "Real Madrid",
+        "Inter"
+      ],
+      "leagues": [
+        "Primeira Liga",
+        "La Liga",
+        "Serie A"
+      ],
+      "birthYear": 1972,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "La Liga",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "garrincha",
+      "nameAr": "غارينشا",
+      "nameEn": "Garrincha",
+      "aliases": [
+        "Garrincha",
+        "غارينشا"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Botafogo"
+      ],
+      "leagues": [
+        "Brasileirão"
+      ],
+      "birthYear": 1933,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "zico",
+      "nameAr": "زيكو",
+      "nameEn": "Zico",
+      "aliases": [
+        "Zico",
+        "زيكو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Flamengo",
+        "Udinese",
+        "Kashima Antlers"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Serie A",
+        "J1 League"
+      ],
+      "birthYear": 1953,
+      "foot": "right",
+      "trophies": [
+        "Copa Libertadores",
+        "Intercontinental Cup"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "romario",
+      "nameAr": "روماريو",
+      "nameEn": "Romário",
+      "aliases": [
+        "Romario",
+        "روماريو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Vasco da Gama",
+        "PSV",
+        "Barcelona",
+        "Flamengo",
+        "Fluminense"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Eredivisie",
+        "La Liga"
+      ],
+      "birthYear": 1966,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Copa América"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "rivaldo",
+      "nameAr": "ريفالدو",
+      "nameEn": "Rivaldo",
+      "aliases": [
+        "Rivaldo",
+        "ريفالدو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Palmeiras",
+        "Deportivo La Coruña",
+        "Barcelona",
+        "Milan",
+        "Olympiacos",
+        "AEK Athens"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "La Liga",
+        "Serie A",
+        "Super League Greece"
+      ],
+      "birthYear": 1972,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "Copa América"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "kaka",
+      "nameAr": "كاكا",
+      "nameEn": "Kaká",
+      "aliases": [
+        "Kaka",
+        "كاكا"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "São Paulo",
+        "Milan",
+        "Real Madrid",
+        "Orlando City"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Serie A",
+        "La Liga",
+        "MLS"
+      ],
+      "birthYear": 1982,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "roberto-carlos",
+      "nameAr": "روبرتو كارلوس",
+      "nameEn": "Roberto Carlos",
+      "aliases": [
+        "Roberto Carlos",
+        "روبرتو كارلوس"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Palmeiras",
+        "Inter",
+        "Real Madrid",
+        "Fenerbahçe",
+        "Corinthians"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Serie A",
+        "La Liga",
+        "Süper Lig"
+      ],
+      "birthYear": 1973,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "La Liga",
+        "Copa América"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "cafu",
+      "nameAr": "كافو",
+      "nameEn": "Cafu",
+      "aliases": [
+        "Cafu",
+        "كافو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "São Paulo",
+        "Palmeiras",
+        "Roma",
+        "Milan"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Serie A"
+      ],
+      "birthYear": 1970,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Copa América",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "thierry-henry",
+      "nameAr": "تيري هنري",
+      "nameEn": "Thierry Henry",
+      "aliases": [
+        "Henry",
+        "هنري"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Monaco",
+        "Juventus",
+        "Arsenal",
+        "Barcelona",
+        "New York Red Bulls"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Serie A",
+        "Premier League",
+        "La Liga",
+        "MLS"
+      ],
+      "birthYear": 1977,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "Premier League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "david-beckham",
+      "nameAr": "ديفيد بيكهام",
+      "nameEn": "David Beckham",
+      "aliases": [
+        "Beckham",
+        "بيكهام"
+      ],
+      "nationality": "England",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Manchester United",
+        "Real Madrid",
+        "LA Galaxy",
+        "Milan",
+        "Paris Saint-Germain"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga",
+        "MLS",
+        "Serie A",
+        "Ligue 1"
+      ],
+      "birthYear": 1975,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "paolo-maldini",
+      "nameAr": "باولو مالديني",
+      "nameEn": "Paolo Maldini",
+      "aliases": [
+        "Maldini",
+        "مالديني"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "AC Milan"
+      ],
+      "leagues": [
+        "Serie A"
+      ],
+      "birthYear": 1968,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "andrea-pirlo",
+      "nameAr": "أندريا بيرلو",
+      "nameEn": "Andrea Pirlo",
+      "aliases": [
+        "Pirlo",
+        "بيرلو"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Brescia",
+        "Inter",
+        "Milan",
+        "Juventus",
+        "New York City FC"
+      ],
+      "leagues": [
+        "Serie A",
+        "MLS"
+      ],
+      "birthYear": 1979,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "francesco-totti",
+      "nameAr": "فرانشيسكو توتي",
+      "nameEn": "Francesco Totti",
+      "aliases": [
+        "Totti",
+        "توتي"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Roma"
+      ],
+      "leagues": [
+        "Serie A"
+      ],
+      "birthYear": 1976,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "roberto-baggio",
+      "nameAr": "روبرتو باجيو",
+      "nameEn": "Roberto Baggio",
+      "aliases": [
+        "Baggio",
+        "باجيو"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Fiorentina",
+        "Juventus",
+        "Milan",
+        "Bologna",
+        "Inter",
+        "Brescia"
+      ],
+      "leagues": [
+        "Serie A"
+      ],
+      "birthYear": 1967,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "Serie A",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "alessandro-del-piero",
+      "nameAr": "أليساندرو ديل بييرو",
+      "nameEn": "Alessandro Del Piero",
+      "aliases": [
+        "Del Piero",
+        "ديل بييرو"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Juventus",
+        "Sydney FC"
+      ],
+      "leagues": [
+        "Serie A",
+        "A-League"
+      ],
+      "birthYear": 1974,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "gianluigi-buffon",
+      "nameAr": "جيانلويجي بوفون",
+      "nameEn": "Gianluigi Buffon",
+      "aliases": [
+        "Buffon",
+        "بوفون"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": null,
+      "clubs": [
+        "Parma",
+        "Juventus",
+        "Paris Saint-Germain"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1"
+      ],
+      "birthYear": 1978,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Serie A",
+        "Ligue 1"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "fabio-cannavaro",
+      "nameAr": "فابيو كانافارو",
+      "nameEn": "Fabio Cannavaro",
+      "aliases": [
+        "Cannavaro",
+        "كانافارو"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Napoli",
+        "Parma",
+        "Inter",
+        "Juventus",
+        "Real Madrid"
+      ],
+      "leagues": [
+        "Serie A",
+        "La Liga"
+      ],
+      "birthYear": 1973,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Ballon d'Or",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "alessandro-nesta",
+      "nameAr": "أليساندرو نيستا",
+      "nameEn": "Alessandro Nesta",
+      "aliases": [
+        "Nesta",
+        "نيستا"
+      ],
+      "nationality": "Italy",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Lazio",
+        "Milan"
+      ],
+      "leagues": [
+        "Serie A"
+      ],
+      "birthYear": 1976,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "lothar-matthaus",
+      "nameAr": "لوثار ماتيوس",
+      "nameEn": "Lothar Matthäus",
+      "aliases": [
+        "Matthaus",
+        "ماتيوس"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Borussia Mönchengladbach",
+        "Bayern Munich",
+        "Inter",
+        "MetroStars"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Serie A",
+        "MLS"
+      ],
+      "birthYear": 1961,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "Ballon d'Or",
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "gerd-muller",
+      "nameAr": "غيرد مولر",
+      "nameEn": "Gerd Müller",
+      "aliases": [
+        "Gerd Muller",
+        "مولر"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Bayern Munich"
+      ],
+      "leagues": [
+        "Bundesliga"
+      ],
+      "birthYear": 1945,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "Ballon d'Or",
+        "UEFA Champions League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "oliver-kahn",
+      "nameAr": "أوليفر كان",
+      "nameEn": "Oliver Kahn",
+      "aliases": [
+        "Kahn",
+        "كان"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": null,
+      "clubs": [
+        "Karlsruher SC",
+        "Bayern Munich"
+      ],
+      "leagues": [
+        "Bundesliga"
+      ],
+      "birthYear": 1969,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "manuel-neuer",
+      "nameAr": "مانويل نوير",
+      "nameEn": "Manuel Neuer",
+      "aliases": [
+        "Neuer",
+        "نوير"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": "Bayern Munich",
+      "clubs": [
+        "Bayern Munich",
+        "Schalke 04"
+      ],
+      "leagues": [
+        "Bundesliga"
+      ],
+      "birthYear": 1986,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "philipp-lahm",
+      "nameAr": "فيليب لام",
+      "nameEn": "Philipp Lahm",
+      "aliases": [
+        "Lahm",
+        "لام"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Bayern Munich",
+        "VfB Stuttgart"
+      ],
+      "leagues": [
+        "Bundesliga"
+      ],
+      "birthYear": 1983,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "miroslav-klose",
+      "nameAr": "ميروسلاف كلوزه",
+      "nameEn": "Miroslav Klose",
+      "aliases": [
+        "Klose",
+        "كلوزه"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Kaiserslautern",
+        "Werder Bremen",
+        "Bayern Munich",
+        "Lazio"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Serie A"
+      ],
+      "birthYear": 1978,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "toni-kroos",
+      "nameAr": "توني كروس",
+      "nameEn": "Toni Kroos",
+      "aliases": [
+        "Kroos",
+        "كروس"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Bayern Munich",
+        "Bayer Leverkusen",
+        "Real Madrid"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "La Liga"
+      ],
+      "birthYear": 1990,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "La Liga",
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "mesut-ozil",
+      "nameAr": "مسعود أوزيل",
+      "nameEn": "Mesut Özil",
+      "aliases": [
+        "Ozil",
+        "أوزيل"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Schalke 04",
+        "Werder Bremen",
+        "Real Madrid",
+        "Arsenal",
+        "Fenerbahçe",
+        "İstanbul Başakşehir"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "La Liga",
+        "Premier League",
+        "Süper Lig"
+      ],
+      "birthYear": 1988,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "thomas-muller",
+      "nameAr": "توماس مولر",
+      "nameEn": "Thomas Müller",
+      "aliases": [
+        "Thomas Muller",
+        "مولر"
+      ],
+      "nationality": "Germany",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Vancouver Whitecaps",
+      "clubs": [
+        "Vancouver Whitecaps",
+        "Bayern Munich"
+      ],
+      "leagues": [
+        "MLS",
+        "Bundesliga"
+      ],
+      "birthYear": 1989,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "marco-van-basten",
+      "nameAr": "ماركو فان باستن",
+      "nameEn": "Marco van Basten",
+      "aliases": [
+        "Van Basten",
+        "فان باستن"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Ajax",
+        "Milan"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Serie A"
+      ],
+      "birthYear": 1964,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Euro",
+        "UEFA Champions League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "ruud-gullit",
+      "nameAr": "رود خوليت",
+      "nameEn": "Ruud Gullit",
+      "aliases": [
+        "Gullit",
+        "خوليت"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Feyenoord",
+        "PSV",
+        "Milan",
+        "Sampdoria",
+        "Chelsea"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Serie A",
+        "Premier League"
+      ],
+      "birthYear": 1962,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Euro",
+        "UEFA Champions League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "frank-rijkaard",
+      "nameAr": "فرانك ريكارد",
+      "nameEn": "Frank Rijkaard",
+      "aliases": [
+        "Rijkaard",
+        "ريكارد"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Ajax",
+        "Sporting CP",
+        "Real Zaragoza",
+        "Milan"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Primeira Liga",
+        "La Liga",
+        "Serie A"
+      ],
+      "birthYear": 1962,
+      "foot": "right",
+      "trophies": [
+        "UEFA Euro",
+        "UEFA Champions League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "dennis-bergkamp",
+      "nameAr": "دينيس بيركامب",
+      "nameEn": "Dennis Bergkamp",
+      "aliases": [
+        "Bergkamp",
+        "بيركامب"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Ajax",
+        "Inter",
+        "Arsenal"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Serie A",
+        "Premier League"
+      ],
+      "birthYear": 1969,
+      "foot": "right",
+      "trophies": [
+        "UEFA Euro",
+        "Premier League",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "arjen-robben",
+      "nameAr": "أريين روبن",
+      "nameEn": "Arjen Robben",
+      "aliases": [
+        "Robben",
+        "روبن"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "PSV",
+        "Chelsea",
+        "Real Madrid",
+        "Bayern Munich"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Premier League",
+        "La Liga",
+        "Bundesliga"
+      ],
+      "birthYear": 1984,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "Bundesliga",
+        "Premier League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "robin-van-persie",
+      "nameAr": "روبن فان بيرسي",
+      "nameEn": "Robin van Persie",
+      "aliases": [
+        "Van Persie",
+        "فان بيرسي"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Feyenoord",
+        "Arsenal",
+        "Manchester United",
+        "Fenerbahçe"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Premier League",
+        "Süper Lig"
+      ],
+      "birthYear": 1983,
+      "foot": "left",
+      "trophies": [
+        "Premier League",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "wesley-sneijder",
+      "nameAr": "ويسلي سنايدر",
+      "nameEn": "Wesley Sneijder",
+      "aliases": [
+        "Sneijder",
+        "سنايدر"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Ajax",
+        "Real Madrid",
+        "Inter",
+        "Galatasaray"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "La Liga",
+        "Serie A",
+        "Süper Lig"
+      ],
+      "birthYear": 1984,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Serie A",
+        "Süper Lig"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "andres-iniesta",
+      "nameAr": "أندريس إنييستا",
+      "nameEn": "Andrés Iniesta",
+      "aliases": [
+        "Iniesta",
+        "إنييستا"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Barcelona",
+        "Vissel Kobe",
+        "Emirates Club"
+      ],
+      "leagues": [
+        "La Liga",
+        "J1 League",
+        "UAE Pro League"
+      ],
+      "birthYear": 1984,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "xavi-hernandez",
+      "nameAr": "تشافي هيرنانديز",
+      "nameEn": "Xavi Hernández",
+      "aliases": [
+        "Xavi",
+        "تشافي"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Barcelona",
+        "Al Sadd"
+      ],
+      "leagues": [
+        "La Liga",
+        "Qatar Stars League"
+      ],
+      "birthYear": 1980,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "iker-casillas",
+      "nameAr": "إيكر كاسياس",
+      "nameEn": "Iker Casillas",
+      "aliases": [
+        "Casillas",
+        "كاسياس"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": null,
+      "clubs": [
+        "Real Madrid",
+        "Porto"
+      ],
+      "leagues": [
+        "La Liga",
+        "Primeira Liga"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "carles-puyol",
+      "nameAr": "كارليس بويول",
+      "nameEn": "Carles Puyol",
+      "aliases": [
+        "Puyol",
+        "بويول"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Barcelona"
+      ],
+      "leagues": [
+        "La Liga"
+      ],
+      "birthYear": 1978,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "gerard-pique",
+      "nameAr": "جيرارد بيكيه",
+      "nameEn": "Gerard Piqué",
+      "aliases": [
+        "Pique",
+        "بيكيه"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Manchester United",
+        "Barcelona"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "fernando-torres",
+      "nameAr": "فرناندو توريس",
+      "nameEn": "Fernando Torres",
+      "aliases": [
+        "Torres",
+        "El Nino",
+        "توريس"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Atlético Madrid",
+        "Liverpool",
+        "Chelsea",
+        "Milan"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League",
+        "Serie A"
+      ],
+      "birthYear": 1984,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "david-villa",
+      "nameAr": "دافيد فيا",
+      "nameEn": "David Villa",
+      "aliases": [
+        "Villa",
+        "فيا"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Sporting Gijón",
+        "Real Zaragoza",
+        "Valencia",
+        "Barcelona",
+        "Atlético Madrid",
+        "New York City FC",
+        "Vissel Kobe"
+      ],
+      "leagues": [
+        "La Liga",
+        "MLS",
+        "J1 League"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "raul-gonzalez",
+      "nameAr": "راؤول غونزاليس",
+      "nameEn": "Raúl González",
+      "aliases": [
+        "Raul",
+        "راؤول"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Real Madrid",
+        "Schalke 04",
+        "Al Sadd",
+        "New York Cosmos"
+      ],
+      "leagues": [
+        "La Liga",
+        "Bundesliga",
+        "Qatar Stars League",
+        "NASL"
+      ],
+      "birthYear": 1977,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "xabi-alonso",
+      "nameAr": "تشابي ألونسو",
+      "nameEn": "Xabi Alonso",
+      "aliases": [
+        "Xabi Alonso",
+        "ألونسو"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Real Sociedad",
+        "Liverpool",
+        "Real Madrid",
+        "Bayern Munich"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League",
+        "Bundesliga"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "cesc-fabregas",
+      "nameAr": "سيسك فابريغاس",
+      "nameEn": "Cesc Fàbregas",
+      "aliases": [
+        "Fabregas",
+        "فابريغاس"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Arsenal",
+        "Barcelona",
+        "Chelsea",
+        "Monaco",
+        "Como"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga",
+        "Ligue 1",
+        "Serie B"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "Premier League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "david-silva",
+      "nameAr": "دافيد سيلفا",
+      "nameEn": "David Silva",
+      "aliases": [
+        "David Silva",
+        "سيلفا"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Valencia",
+        "Manchester City",
+        "Real Sociedad"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League"
+      ],
+      "birthYear": 1986,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "Premier League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "sergio-busquets",
+      "nameAr": "سيرجيو بوسكيتس",
+      "nameEn": "Sergio Busquets",
+      "aliases": [
+        "Busquets",
+        "بوسكيتس"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Inter Miami",
+      "clubs": [
+        "Inter Miami",
+        "Barcelona"
+      ],
+      "leagues": [
+        "MLS",
+        "La Liga"
+      ],
+      "birthYear": 1988,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "jordi-alba",
+      "nameAr": "جوردي ألبا",
+      "nameEn": "Jordi Alba",
+      "aliases": [
+        "Alba",
+        "ألبا"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": "Inter Miami",
+      "clubs": [
+        "Inter Miami",
+        "Barcelona",
+        "Valencia"
+      ],
+      "leagues": [
+        "MLS",
+        "La Liga"
+      ],
+      "birthYear": 1989,
+      "foot": "left",
+      "trophies": [
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "sergio-ramos",
+      "nameAr": "سيرخيو راموس",
+      "nameEn": "Sergio Ramos",
+      "aliases": [
+        "Ramos",
+        "راموس"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": "Monterrey",
+      "clubs": [
+        "Monterrey",
+        "Sevilla",
+        "Real Madrid",
+        "Paris Saint-Germain"
+      ],
+      "leagues": [
+        "Liga MX",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1986,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Euro",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "gabriel-batistuta",
+      "nameAr": "غابرييل باتيستوتا",
+      "nameEn": "Gabriel Batistuta",
+      "aliases": [
+        "Batistuta",
+        "باتيستوتا"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Newell's Old Boys",
+        "Boca Juniors",
+        "Fiorentina",
+        "Roma",
+        "Inter"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "Serie A"
+      ],
+      "birthYear": 1969,
+      "foot": "right",
+      "trophies": [
+        "Copa América",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "juan-roman-riquelme",
+      "nameAr": "خوان رومان ريكيلمي",
+      "nameEn": "Juan Román Riquelme",
+      "aliases": [
+        "Riquelme",
+        "ريكيلمي"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Boca Juniors",
+        "Barcelona",
+        "Villarreal"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "La Liga"
+      ],
+      "birthYear": 1978,
+      "foot": "right",
+      "trophies": [
+        "Copa Libertadores",
+        "Olympic Gold"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "javier-zanetti",
+      "nameAr": "خافيير زانيتي",
+      "nameEn": "Javier Zanetti",
+      "aliases": [
+        "Zanetti",
+        "زانيتي"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Inter",
+        "Banfield",
+        "Talleres"
+      ],
+      "leagues": [
+        "Serie A",
+        "Primera División Argentina"
+      ],
+      "birthYear": 1973,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "carlos-tevez",
+      "nameAr": "كارلوس تيفيز",
+      "nameEn": "Carlos Tevez",
+      "aliases": [
+        "Tevez",
+        "تيفيز"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Boca Juniors",
+        "Corinthians",
+        "Manchester United",
+        "Manchester City",
+        "Juventus",
+        "Shanghai Shenhua"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "Brasileirão",
+        "Premier League",
+        "Serie A",
+        "Chinese Super League"
+      ],
+      "birthYear": 1984,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Serie A",
+        "Olympic Gold"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "sergio-aguero",
+      "nameAr": "سيرخيو أغويرو",
+      "nameEn": "Sergio Agüero",
+      "aliases": [
+        "Aguero",
+        "Kun",
+        "أغويرو"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Independiente",
+        "Atlético Madrid",
+        "Manchester City",
+        "Barcelona"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "La Liga",
+        "Premier League"
+      ],
+      "birthYear": 1988,
+      "foot": "right",
+      "trophies": [
+        "Premier League",
+        "Copa América",
+        "Olympic Gold"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "angel-di-maria",
+      "nameAr": "أنخل دي ماريا",
+      "nameEn": "Ángel Di María",
+      "aliases": [
+        "Di Maria",
+        "دي ماريا"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Rosario Central",
+      "clubs": [
+        "Rosario Central",
+        "Benfica",
+        "Real Madrid",
+        "Manchester United",
+        "Paris Saint-Germain",
+        "Juventus"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "Primeira Liga",
+        "La Liga",
+        "Premier League",
+        "Ligue 1",
+        "Serie A"
+      ],
+      "birthYear": 1988,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "Copa América",
+        "UEFA Champions League",
+        "Ligue 1"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "luis-suarez",
+      "nameAr": "لويس سواريز",
+      "nameEn": "Luis Suárez",
+      "aliases": [
+        "Suarez",
+        "سواريز"
+      ],
+      "nationality": "Uruguay",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Inter Miami",
+      "clubs": [
+        "Inter Miami",
+        "Nacional",
+        "Ajax",
+        "Liverpool",
+        "Barcelona",
+        "Atlético Madrid"
+      ],
+      "leagues": [
+        "MLS",
+        "Primera División Uruguay",
+        "Eredivisie",
+        "Premier League",
+        "La Liga"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "Copa América",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "diego-forlan",
+      "nameAr": "دييغو فورلان",
+      "nameEn": "Diego Forlán",
+      "aliases": [
+        "Forlan",
+        "فورلان"
+      ],
+      "nationality": "Uruguay",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Independiente",
+        "Manchester United",
+        "Villarreal",
+        "Atlético Madrid",
+        "Inter"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga",
+        "Serie A"
+      ],
+      "birthYear": 1979,
+      "foot": "left",
+      "trophies": [
+        "Copa América",
+        "UEFA Europa League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "edinson-cavani",
+      "nameAr": "إدينسون كافاني",
+      "nameEn": "Edinson Cavani",
+      "aliases": [
+        "Cavani",
+        "كافاني"
+      ],
+      "nationality": "Uruguay",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Boca Juniors",
+      "clubs": [
+        "Boca Juniors",
+        "Valencia",
+        "Manchester United",
+        "Paris Saint-Germain",
+        "Napoli",
+        "Palermo",
+        "Nacional"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "La Liga",
+        "Premier League",
+        "Ligue 1",
+        "Serie A",
+        "Primera División Uruguay"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "Ligue 1",
+        "UEFA Europa League",
+        "Copa América"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "carlos-valderrama",
+      "nameAr": "كارلوس فالديراما",
+      "nameEn": "Carlos Valderrama",
+      "aliases": [
+        "Valderrama",
+        "فالديراما"
+      ],
+      "nationality": "Colombia",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Deportivo Cali",
+        "Montpellier",
+        "Real Valladolid",
+        "Independiente Medellín"
+      ],
+      "leagues": [
+        "Categoría Primera A",
+        "Ligue 1",
+        "La Liga"
+      ],
+      "birthYear": 1961,
+      "foot": "right",
+      "trophies": [],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "james-rodriguez",
+      "nameAr": "خاميس رودريغيز",
+      "nameEn": "James Rodríguez",
+      "aliases": [
+        "James",
+        "خاميس"
+      ],
+      "nationality": "Colombia",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": "Club León",
+      "clubs": [
+        "Club León",
+        "Rayo Vallecano",
+        "São Paulo",
+        "Olympiacos",
+        "Al-Rayyan",
+        "Everton",
+        "Bayern Munich",
+        "Real Madrid",
+        "Monaco",
+        "Porto",
+        "Envigado"
+      ],
+      "leagues": [
+        "Liga MX",
+        "La Liga",
+        "Brasileirão",
+        "Super League Greece",
+        "Saudi Pro League",
+        "Premier League",
+        "Bundesliga",
+        "Ligue 1",
+        "Primeira Liga"
+      ],
+      "birthYear": 1991,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "Bundesliga",
+        "Primeira Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "radamel-falcao",
+      "nameAr": "راداميل فالكاو",
+      "nameEn": "Radamel Falcao",
+      "aliases": [
+        "Falcao",
+        "فالكاو"
+      ],
+      "nationality": "Colombia",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Millonarios",
+      "clubs": [
+        "Millonarios",
+        "Rayo Vallecano",
+        "Galatasaray",
+        "Chelsea",
+        "Manchester United",
+        "Monaco",
+        "Atlético Madrid",
+        "Porto",
+        "River Plate"
+      ],
+      "leagues": [
+        "Categoría Primera A",
+        "La Liga",
+        "Süper Lig",
+        "Premier League",
+        "Ligue 1",
+        "Primeira Liga",
+        "Primera División Argentina"
+      ],
+      "birthYear": 1986,
+      "foot": "right",
+      "trophies": [
+        "UEFA Europa League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "alexis-sanchez",
+      "nameAr": "أليكسيس سانشيز",
+      "nameEn": "Alexis Sánchez",
+      "aliases": [
+        "Alexis",
+        "سانشيز"
+      ],
+      "nationality": "Chile",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Udinese",
+      "clubs": [
+        "Udinese",
+        "Marseille",
+        "Inter",
+        "Manchester United",
+        "Arsenal",
+        "Barcelona",
+        "Cobreloa"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1",
+        "Premier League",
+        "La Liga"
+      ],
+      "birthYear": 1988,
+      "foot": "right",
+      "trophies": [
+        "Copa América",
+        "Serie A",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "arturo-vidal",
+      "nameAr": "أرتورو فيدال",
+      "nameEn": "Arturo Vidal",
+      "aliases": [
+        "Vidal",
+        "فيدال"
+      ],
+      "nationality": "Chile",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": "Colo-Colo",
+      "clubs": [
+        "Colo-Colo",
+        "Flamengo",
+        "Inter",
+        "Barcelona",
+        "Bayern Munich",
+        "Juventus",
+        "Bayer Leverkusen"
+      ],
+      "leagues": [
+        "Primera División Chile",
+        "Brasileirão",
+        "Serie A",
+        "La Liga",
+        "Bundesliga"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "Copa América",
+        "Serie A",
+        "Bundesliga",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "marcelo-salas",
+      "nameAr": "مارسيلو سالاس",
+      "nameEn": "Marcelo Salas",
+      "aliases": [
+        "Salas",
+        "سالاس"
+      ],
+      "nationality": "Chile",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Universidad de Chile",
+        "River Plate",
+        "Lazio",
+        "Juventus"
+      ],
+      "leagues": [
+        "Primera División Chile",
+        "Primera División Argentina",
+        "Serie A"
+      ],
+      "birthYear": 1974,
+      "foot": "right",
+      "trophies": [
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "ivan-zamorano",
+      "nameAr": "إيفان زامورانو",
+      "nameEn": "Iván Zamorano",
+      "aliases": [
+        "Zamorano",
+        "زامورانو"
+      ],
+      "nationality": "Chile",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Cobresal",
+        "Sevilla",
+        "Real Madrid",
+        "Inter"
+      ],
+      "leagues": [
+        "Primera División Chile",
+        "La Liga",
+        "Serie A"
+      ],
+      "birthYear": 1967,
+      "foot": "right",
+      "trophies": [
+        "La Liga",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "keylor-navas",
+      "nameAr": "كيلور نافاس",
+      "nameEn": "Keylor Navas",
+      "aliases": [
+        "Navas",
+        "نافاس"
+      ],
+      "nationality": "Costa Rica",
+      "continent": "North America",
+      "position": "GK",
+      "currentClub": "Newell's Old Boys",
+      "clubs": [
+        "Newell's Old Boys",
+        "Nottingham Forest",
+        "Paris Saint-Germain",
+        "Real Madrid",
+        "Levante",
+        "Albacete",
+        "Deportivo Saprissa"
+      ],
+      "leagues": [
+        "Primera División Argentina",
+        "Premier League",
+        "Ligue 1",
+        "La Liga",
+        "Liga Promerica"
+      ],
+      "birthYear": 1986,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "hugo-sanchez",
+      "nameAr": "هوغو سانشيز",
+      "nameEn": "Hugo Sánchez",
+      "aliases": [
+        "Hugo Sanchez",
+        "هوغو سانشيز"
+      ],
+      "nationality": "Mexico",
+      "continent": "North America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "UNAM",
+        "Atlético Madrid",
+        "Real Madrid",
+        "Rayo Vallecano"
+      ],
+      "leagues": [
+        "Liga MX",
+        "La Liga"
+      ],
+      "birthYear": 1958,
+      "foot": "left",
+      "trophies": [
+        "La Liga",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "rafael-marquez",
+      "nameAr": "رافائيل ماركيز",
+      "nameEn": "Rafael Márquez",
+      "aliases": [
+        "Marquez",
+        "ماركيز"
+      ],
+      "nationality": "Mexico",
+      "continent": "North America",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Atlas",
+        "Monaco",
+        "Barcelona",
+        "New York Red Bulls",
+        "León"
+      ],
+      "leagues": [
+        "Liga MX",
+        "Ligue 1",
+        "La Liga",
+        "MLS"
+      ],
+      "birthYear": 1979,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "javier-hernandez",
+      "nameAr": "خافيير هيرنانديز",
+      "nameEn": "Javier Hernández",
+      "aliases": [
+        "Chicharito",
+        "هيرنانديز"
+      ],
+      "nationality": "Mexico",
+      "continent": "North America",
+      "position": "FW",
+      "currentClub": "LA Galaxy",
+      "clubs": [
+        "LA Galaxy",
+        "Sevilla",
+        "West Ham United",
+        "Bayer Leverkusen",
+        "Real Madrid",
+        "Manchester United",
+        "Guadalajara"
+      ],
+      "leagues": [
+        "MLS",
+        "La Liga",
+        "Premier League",
+        "Bundesliga",
+        "Liga MX"
+      ],
+      "birthYear": 1988,
+      "foot": "right",
+      "trophies": [
+        "Premier League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "landon-donovan",
+      "nameAr": "لاندون دونوفان",
+      "nameEn": "Landon Donovan",
+      "aliases": [
+        "Donovan",
+        "دونوفان"
+      ],
+      "nationality": "United States",
+      "continent": "North America",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "San Jose Earthquakes",
+        "LA Galaxy",
+        "Bayern Munich",
+        "Everton"
+      ],
+      "leagues": [
+        "MLS",
+        "Bundesliga",
+        "Premier League"
+      ],
+      "birthYear": 1982,
+      "foot": "right",
+      "trophies": [
+        "MLS"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "clint-dempsey",
+      "nameAr": "كلينت ديمبسي",
+      "nameEn": "Clint Dempsey",
+      "aliases": [
+        "Dempsey",
+        "ديمبسي"
+      ],
+      "nationality": "United States",
+      "continent": "North America",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "New England Revolution",
+        "Fulham",
+        "Tottenham Hotspur",
+        "Seattle Sounders"
+      ],
+      "leagues": [
+        "MLS",
+        "Premier League"
+      ],
+      "birthYear": 1983,
+      "foot": "right",
+      "trophies": [
+        "MLS"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "george-weah",
+      "nameAr": "جورج ويا",
+      "nameEn": "George Weah",
+      "aliases": [
+        "Weah",
+        "ويا"
+      ],
+      "nationality": "Liberia",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "AS Monaco",
+        "Paris Saint-Germain",
+        "Milan",
+        "Chelsea",
+        "Manchester City"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Serie A",
+        "Premier League"
+      ],
+      "birthYear": 1966,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "Serie A",
+        "Ligue 1"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "didier-drogba",
+      "nameAr": "ديدييه دروغبا",
+      "nameEn": "Didier Drogba",
+      "aliases": [
+        "Drogba",
+        "دروغبا"
+      ],
+      "nationality": "Ivory Coast",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Le Mans",
+        "Guingamp",
+        "Marseille",
+        "Chelsea",
+        "Galatasaray",
+        "Montreal Impact"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League",
+        "Süper Lig",
+        "MLS"
+      ],
+      "birthYear": 1978,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Süper Lig"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "yaya-toure",
+      "nameAr": "يايا توريه",
+      "nameEn": "Yaya Touré",
+      "aliases": [
+        "Yaya",
+        "يايا توريه"
+      ],
+      "nationality": "Ivory Coast",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Olympiacos",
+        "Monaco",
+        "Barcelona",
+        "Manchester City"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League",
+        "Super League Greece"
+      ],
+      "birthYear": 1983,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "samuel-etoo",
+      "nameAr": "صامويل إيتو",
+      "nameEn": "Samuel Eto'o",
+      "aliases": [
+        "Etoo",
+        "إيتو"
+      ],
+      "nationality": "Cameroon",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Real Madrid",
+        "Mallorca",
+        "Barcelona",
+        "Inter",
+        "Chelsea",
+        "Everton",
+        "Sampdoria",
+        "Konyaspor"
+      ],
+      "leagues": [
+        "La Liga",
+        "Serie A",
+        "Premier League",
+        "Süper Lig"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "AFCON",
+        "La Liga",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "roger-milla",
+      "nameAr": "روجيه ميلا",
+      "nameEn": "Roger Milla",
+      "aliases": [
+        "Milla",
+        "ميلا"
+      ],
+      "nationality": "Cameroon",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Tonnerre Yaoundé",
+        "Cannes",
+        "Montpellier",
+        "Saint-Étienne"
+      ],
+      "leagues": [
+        "Ligue 1"
+      ],
+      "birthYear": 1952,
+      "foot": "right",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "abedi-pele",
+      "nameAr": "أبدي بيليه",
+      "nameEn": "Abedi Pele",
+      "aliases": [
+        "Abedi",
+        "أبدي بيليه"
+      ],
+      "nationality": "Ghana",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Real Tamale United",
+        "Al Sadd",
+        "Zürich",
+        "Marseille",
+        "Lyon",
+        "Torino"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Süper Lig",
+        "Serie A"
+      ],
+      "birthYear": 1964,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "AFCON",
+        "CAF Player of the Year"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "michael-essien",
+      "nameAr": "مايكل إيسيان",
+      "nameEn": "Michael Essien",
+      "aliases": [
+        "Essien",
+        "إيسيان"
+      ],
+      "nationality": "Ghana",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Bastia",
+        "Lyon",
+        "Chelsea",
+        "Real Madrid",
+        "Milan",
+        "Panathinaikos"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League",
+        "La Liga",
+        "Serie A",
+        "Super League Greece"
+      ],
+      "birthYear": 1982,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Ligue 1"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "jay-jay-okocha",
+      "nameAr": "جاي جاي أوكوتشا",
+      "nameEn": "Jay-Jay Okocha",
+      "aliases": [
+        "Okocha",
+        "أوكوتشا"
+      ],
+      "nationality": "Nigeria",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Eintracht Frankfurt",
+        "Fenerbahçe",
+        "Paris Saint-Germain",
+        "Bolton Wanderers",
+        "Qatar SC",
+        "Hull City"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Süper Lig",
+        "Ligue 1",
+        "Premier League"
+      ],
+      "birthYear": 1973,
+      "foot": "right",
+      "trophies": [
+        "Olympic Gold",
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "nwankwo-kanu",
+      "nameAr": "نوانكو كانو",
+      "nameEn": "Nwankwo Kanu",
+      "aliases": [
+        "Kanu",
+        "كانو"
+      ],
+      "nationality": "Nigeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Ajax",
+        "Inter",
+        "Arsenal",
+        "West Bromwich Albion",
+        "Portsmouth"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Serie A",
+        "Premier League"
+      ],
+      "birthYear": 1976,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Olympic Gold",
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "el-hadji-diouf",
+      "nameAr": "الحجي ضيوف",
+      "nameEn": "El Hadji Diouf",
+      "aliases": [
+        "Diouf",
+        "ضيوف"
+      ],
+      "nationality": "Senegal",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Sochaux",
+        "Rennes",
+        "Lens",
+        "Liverpool",
+        "Bolton Wanderers",
+        "Sunderland",
+        "Blackburn Rovers",
+        "Leeds United"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "emmanuel-adebayor",
+      "nameAr": "إيمانويل أديبايور",
+      "nameEn": "Emmanuel Adebayor",
+      "aliases": [
+        "Adebayor",
+        "أديبايور"
+      ],
+      "nationality": "Togo",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Metz",
+        "Monaco",
+        "Arsenal",
+        "Manchester City",
+        "Tottenham Hotspur",
+        "Real Madrid",
+        "Crystal Palace"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League",
+        "La Liga"
+      ],
+      "birthYear": 1984,
+      "foot": "right",
+      "trophies": [
+        "La Liga",
+        "CAF Player of the Year"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "mehdi-benatia",
+      "nameAr": "مهدي بنعطية",
+      "nameEn": "Mehdi Benatia",
+      "aliases": [
+        "Benatia",
+        "بنعطية"
+      ],
+      "nationality": "Morocco",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Clermont",
+        "Udinese",
+        "Roma",
+        "Bayern Munich",
+        "Juventus"
+      ],
+      "leagues": [
+        "Ligue 2",
+        "Serie A",
+        "Bundesliga"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "Bundesliga",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "marouane-chamakh",
+      "nameAr": "مروان الشماخ",
+      "nameEn": "Marouane Chamakh",
+      "aliases": [
+        "Chamakh",
+        "الشماخ"
+      ],
+      "nationality": "Morocco",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Bordeaux",
+        "Arsenal",
+        "Crystal Palace",
+        "Cardiff City"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Premier League"
+      ],
+      "birthYear": 1984,
+      "foot": "right",
+      "trophies": [
+        "Ligue 1"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "mohamed-aboutrika",
+      "nameAr": "محمد أبو تريكة",
+      "nameEn": "Mohamed Aboutrika",
+      "aliases": [
+        "Aboutrika",
+        "أبو تريكة"
+      ],
+      "nationality": "Egypt",
+      "continent": "Africa",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Al Ahly"
+      ],
+      "leagues": [
+        "Egyptian Premier League"
+      ],
+      "birthYear": 1978,
+      "foot": "right",
+      "trophies": [
+        "AFCON"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "keisuke-honda",
+      "nameAr": "كيسوكي هوندا",
+      "nameEn": "Keisuke Honda",
+      "aliases": [
+        "Honda",
+        "هوندا"
+      ],
+      "nationality": "Japan",
+      "continent": "Asia",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "VVV-Venlo",
+        "CSKA Moscow",
+        "Milan",
+        "Borussia Mönchengladbach",
+        "Melbourne Victory",
+        "Vitesse"
+      ],
+      "leagues": [
+        "Eredivisie",
+        "Russian Premier League",
+        "Serie A",
+        "Bundesliga",
+        "A-League"
+      ],
+      "birthYear": 1986,
+      "foot": "left",
+      "trophies": [
+        "AFC Asian Cup"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "ali-daei",
+      "nameAr": "علي دائي",
+      "nameEn": "Ali Daei",
+      "aliases": [
+        "Daei",
+        "دائي"
+      ],
+      "nationality": "Iran",
+      "continent": "Asia",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Persepolis",
+        "Arminia Bielefeld",
+        "Bayern Munich",
+        "Hertha BSC"
+      ],
+      "leagues": [
+        "Iran Pro League",
+        "Bundesliga"
+      ],
+      "birthYear": 1969,
+      "foot": "right",
+      "trophies": [
+        "Bundesliga"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "tim-cahill",
+      "nameAr": "تيم كاهيل",
+      "nameEn": "Tim Cahill",
+      "aliases": [
+        "Cahill",
+        "كاهيل"
+      ],
+      "nationality": "Australia",
+      "continent": "Asia",
+      "position": "MF",
+      "currentClub": null,
+      "clubs": [
+        "Millwall",
+        "Everton",
+        "New York Red Bulls",
+        "Melbourne City"
+      ],
+      "leagues": [
+        "Premier League",
+        "MLS",
+        "A-League"
+      ],
+      "birthYear": 1979,
+      "foot": "right",
+      "trophies": [
+        "AFC Asian Cup"
+      ],
+      "retired": true,
+      "verify": true
+    },
+    {
+      "id": "lev-yashin",
+      "nameAr": "ليف ياشين",
+      "nameEn": "Lev Yashin",
+      "aliases": [
+        "Yashin",
+        "ياشين"
+      ],
+      "nationality": "Russia",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": null,
+      "clubs": [
+        "Dynamo Moscow"
+      ],
+      "leagues": [
+        "Soviet Top League"
+      ],
+      "birthYear": 1929,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Euro",
+        "Olympic Gold"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "andriy-shevchenko",
+      "nameAr": "أندريه شيفتشينكو",
+      "nameEn": "Andriy Shevchenko",
+      "aliases": [
+        "Shevchenko",
+        "شيفتشينكو"
+      ],
+      "nationality": "Ukraine",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Dynamo Kyiv",
+        "Milan",
+        "Chelsea"
+      ],
+      "leagues": [
+        "Ukrainian Premier League",
+        "Serie A",
+        "Premier League"
+      ],
+      "birthYear": 1976,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "Serie A"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "henrik-larsson",
+      "nameAr": "هنريك لارسون",
+      "nameEn": "Henrik Larsson",
+      "aliases": [
+        "Larsson",
+        "لارسون"
+      ],
+      "nationality": "Sweden",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Halmstads BK",
+        "Celtic",
+        "Barcelona",
+        "Helsingborgs IF",
+        "Manchester United"
+      ],
+      "leagues": [
+        "Scottish Premiership",
+        "La Liga",
+        "Premier League",
+        "Allsvenskan"
+      ],
+      "birthYear": 1971,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "Scottish Premiership"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "davor-suker",
+      "nameAr": "دافور شوكر",
+      "nameEn": "Davor Šuker",
+      "aliases": [
+        "Suker",
+        "شوكر"
+      ],
+      "nationality": "Croatia",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Dinamo Zagreb",
+        "Sevilla",
+        "Real Madrid",
+        "Arsenal",
+        "West Ham United"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League"
+      ],
+      "birthYear": 1968,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "nemanja-vidic",
+      "nameAr": "نيمانيا فيديتش",
+      "nameEn": "Nemanja Vidić",
+      "aliases": [
+        "Vidic",
+        "فيديتش"
+      ],
+      "nationality": "Serbia",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": null,
+      "clubs": [
+        "Red Star Belgrade",
+        "Spartak Moscow",
+        "Manchester United",
+        "Inter"
+      ],
+      "leagues": [
+        "Serbian SuperLiga",
+        "Russian Premier League",
+        "Premier League",
+        "Serie A"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "FIFA Club World Cup"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "kylian-mbappe",
+      "nameAr": "كيليان مبابي",
+      "nameEn": "Kylian Mbappé",
+      "aliases": [
+        "Mbappe",
+        "مبابي"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Real Madrid",
+      "clubs": [
+        "Real Madrid",
+        "Paris Saint-Germain",
+        "Monaco"
+      ],
+      "leagues": [
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Nations League",
+        "Ligue 1",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "erling-haaland",
+      "nameAr": "إيرلينغ هالاند",
+      "nameEn": "Erling Haaland",
+      "aliases": [
+        "Haaland",
+        "هالاند"
+      ],
+      "nationality": "Norway",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Manchester City",
+      "clubs": [
+        "Manchester City",
+        "Borussia Dortmund",
+        "Red Bull Salzburg",
+        "Molde"
+      ],
+      "leagues": [
+        "Premier League",
+        "Bundesliga",
+        "Austrian Bundesliga",
+        "Eliteserien"
+      ],
+      "birthYear": 2000,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "jude-bellingham",
+      "nameAr": "جود بيلينغهام",
+      "nameEn": "Jude Bellingham",
+      "aliases": [
+        "Bellingham",
+        "بيلينغهام"
+      ],
+      "nationality": "England",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Real Madrid",
+      "clubs": [
+        "Real Madrid",
+        "Borussia Dortmund",
+        "Birmingham City"
+      ],
+      "leagues": [
+        "La Liga",
+        "Bundesliga",
+        "EFL Championship"
+      ],
+      "birthYear": 2003,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "vinicius-junior",
+      "nameAr": "فينيسيوس جونيور",
+      "nameEn": "Vinícius Júnior",
+      "aliases": [
+        "Vinicius",
+        "فينيسيوس"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Real Madrid",
+      "clubs": [
+        "Real Madrid",
+        "Flamengo"
+      ],
+      "leagues": [
+        "La Liga",
+        "Brasileirão"
+      ],
+      "birthYear": 2000,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "FIFA Club World Cup"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "mohamed-salah",
+      "nameAr": "محمد صلاح",
+      "nameEn": "Mohamed Salah",
+      "aliases": [
+        "Salah",
+        "صلاح"
+      ],
+      "nationality": "Egypt",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "Liverpool",
+      "clubs": [
+        "Liverpool",
+        "Roma",
+        "Chelsea",
+        "Basel"
+      ],
+      "leagues": [
+        "Premier League",
+        "Serie A",
+        "Swiss Super League"
+      ],
+      "birthYear": 1992,
+      "foot": "left",
+      "trophies": [
+        "Premier League",
+        "UEFA Champions League",
+        "FIFA Club World Cup"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "kevin-de-bruyne",
+      "nameAr": "كيفن دي بروين",
+      "nameEn": "Kevin De Bruyne",
+      "aliases": [
+        "De Bruyne",
+        "دي بروين"
+      ],
+      "nationality": "Belgium",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Napoli",
+      "clubs": [
+        "Napoli",
+        "Manchester City",
+        "VfL Wolfsburg",
+        "Genk",
+        "Chelsea"
+      ],
+      "leagues": [
+        "Serie A",
+        "Premier League",
+        "Bundesliga",
+        "Belgian Pro League"
+      ],
+      "birthYear": 1991,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "robert-lewandowski",
+      "nameAr": "روبرت ليفاندوفسكي",
+      "nameEn": "Robert Lewandowski",
+      "aliases": [
+        "Lewandowski",
+        "ليفاندوفسكي"
+      ],
+      "nationality": "Poland",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona",
+        "Bayern Munich",
+        "Borussia Dortmund",
+        "Lech Poznań"
+      ],
+      "leagues": [
+        "La Liga",
+        "Bundesliga",
+        "Ekstraklasa"
+      ],
+      "birthYear": 1988,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Bundesliga",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "harry-kane",
+      "nameAr": "هاري كين",
+      "nameEn": "Harry Kane",
+      "aliases": [
+        "Kane",
+        "كين"
+      ],
+      "nationality": "England",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Bayern Munich",
+      "clubs": [
+        "Bayern Munich",
+        "Tottenham Hotspur",
+        "Leyton Orient"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Premier League"
+      ],
+      "birthYear": 1993,
+      "foot": "right",
+      "trophies": [
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "luka-modric",
+      "nameAr": "لوكا مودريتش",
+      "nameEn": "Luka Modrić",
+      "aliases": [
+        "Modric",
+        "مودريتش"
+      ],
+      "nationality": "Croatia",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "AC Milan",
+      "clubs": [
+        "AC Milan",
+        "Real Madrid",
+        "Tottenham Hotspur",
+        "Dinamo Zagreb"
+      ],
+      "leagues": [
+        "Serie A",
+        "La Liga",
+        "Premier League",
+        "HNL"
+      ],
+      "birthYear": 1985,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "karim-benzema",
+      "nameAr": "كريم بنزيما",
+      "nameEn": "Karim Benzema",
+      "aliases": [
+        "Benzema",
+        "بنزيما"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Al-Ittihad",
+      "clubs": [
+        "Al-Ittihad",
+        "Real Madrid",
+        "Lyon"
+      ],
+      "leagues": [
+        "Saudi Pro League",
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1987,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "La Liga",
+        "FIFA Club World Cup"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "antoine-griezmann",
+      "nameAr": "أنطوان غريزمان",
+      "nameEn": "Antoine Griezmann",
+      "aliases": [
+        "Griezmann",
+        "غريزمان"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Atlético Madrid",
+      "clubs": [
+        "Atlético Madrid",
+        "Barcelona",
+        "Real Sociedad"
+      ],
+      "leagues": [
+        "La Liga"
+      ],
+      "birthYear": 1991,
+      "foot": "left",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Europa League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "neymar",
+      "nameAr": "نيمار",
+      "nameEn": "Neymar",
+      "aliases": [
+        "Neymar Jr",
+        "نيمار جونيور"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Santos",
+      "clubs": [
+        "Santos",
+        "Al-Hilal",
+        "Paris Saint-Germain",
+        "Barcelona"
+      ],
+      "leagues": [
+        "Brasileirão",
+        "Saudi Pro League",
+        "Ligue 1",
+        "La Liga"
+      ],
+      "birthYear": 1992,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Olympic Gold",
+        "Ligue 1",
+        "Copa Libertadores"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "rodri",
+      "nameAr": "رودري",
+      "nameEn": "Rodri",
+      "aliases": [
+        "Rodrigo Hernandez",
+        "رودري"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Manchester City",
+      "clubs": [
+        "Manchester City",
+        "Atlético Madrid",
+        "Villarreal"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga"
+      ],
+      "birthYear": 1996,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "UEFA Euro",
+        "Premier League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "lamine-yamal",
+      "nameAr": "لامين يامال",
+      "nameEn": "Lamine Yamal",
+      "aliases": [
+        "Yamal",
+        "يامال"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona"
+      ],
+      "leagues": [
+        "La Liga"
+      ],
+      "birthYear": 2007,
+      "foot": "left",
+      "trophies": [
+        "UEFA Euro",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "pedri",
+      "nameAr": "بيدري",
+      "nameEn": "Pedri",
+      "aliases": [
+        "Pedri Gonzalez",
+        "بيدري"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona",
+        "Las Palmas"
+      ],
+      "leagues": [
+        "La Liga",
+        "Segunda División"
+      ],
+      "birthYear": 2002,
+      "foot": "right",
+      "trophies": [
+        "UEFA Euro",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ousmane-dembele",
+      "nameAr": "عثمان ديمبيلي",
+      "nameEn": "Ousmane Dembélé",
+      "aliases": [
+        "Dembele",
+        "ديمبيلي"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Paris Saint-Germain",
+      "clubs": [
+        "Paris Saint-Germain",
+        "Barcelona",
+        "Borussia Dortmund",
+        "Rennes"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "La Liga",
+        "Bundesliga"
+      ],
+      "birthYear": 1997,
+      "foot": "right",
+      "trophies": [
+        "Ballon d'Or",
+        "UEFA Champions League",
+        "Ligue 1"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ngolo-kante",
+      "nameAr": "نغولو كانتي",
+      "nameEn": "N'Golo Kanté",
+      "aliases": [
+        "Kante",
+        "كانتي"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Al-Ittihad",
+      "clubs": [
+        "Al-Ittihad",
+        "Chelsea",
+        "Leicester City",
+        "Caen"
+      ],
+      "leagues": [
+        "Saudi Pro League",
+        "Premier League",
+        "Ligue 1"
+      ],
+      "birthYear": 1991,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "UEFA Champions League",
+        "Premier League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "virgil-van-dijk",
+      "nameAr": "فيرجيل فان دايك",
+      "nameEn": "Virgil van Dijk",
+      "aliases": [
+        "Van Dijk",
+        "فان دايك"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": "Liverpool",
+      "clubs": [
+        "Liverpool",
+        "Southampton",
+        "Celtic",
+        "Groningen"
+      ],
+      "leagues": [
+        "Premier League",
+        "Scottish Premiership",
+        "Eredivisie"
+      ],
+      "birthYear": 1991,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "frenkie-de-jong",
+      "nameAr": "فرينكي دي يونغ",
+      "nameEn": "Frenkie de Jong",
+      "aliases": [
+        "De Jong",
+        "دي يونغ"
+      ],
+      "nationality": "Netherlands",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona",
+        "Ajax"
+      ],
+      "leagues": [
+        "La Liga",
+        "Eredivisie"
+      ],
+      "birthYear": 1997,
+      "foot": "right",
+      "trophies": [
+        "La Liga",
+        "Eredivisie"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "bruno-fernandes",
+      "nameAr": "برونو فيرنانديز",
+      "nameEn": "Bruno Fernandes",
+      "aliases": [
+        "Bruno",
+        "برونو فيرنانديز"
+      ],
+      "nationality": "Portugal",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Manchester United",
+      "clubs": [
+        "Manchester United",
+        "Sporting CP",
+        "Sampdoria",
+        "Udinese"
+      ],
+      "leagues": [
+        "Premier League",
+        "Primeira Liga",
+        "Serie A"
+      ],
+      "birthYear": 1994,
+      "foot": "right",
+      "trophies": [
+        "UEFA Nations League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "bernardo-silva",
+      "nameAr": "برناردو سيلفا",
+      "nameEn": "Bernardo Silva",
+      "aliases": [
+        "Bernardo",
+        "برناردو سيلفا"
+      ],
+      "nationality": "Portugal",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Manchester City",
+      "clubs": [
+        "Manchester City",
+        "Monaco",
+        "Benfica"
+      ],
+      "leagues": [
+        "Premier League",
+        "Ligue 1",
+        "Primeira Liga"
+      ],
+      "birthYear": 1994,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "rafael-leao",
+      "nameAr": "رافاييل لياو",
+      "nameEn": "Rafael Leão",
+      "aliases": [
+        "Leao",
+        "لياو"
+      ],
+      "nationality": "Portugal",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "AC Milan",
+      "clubs": [
+        "AC Milan",
+        "Lille",
+        "Sporting CP"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1",
+        "Primeira Liga"
+      ],
+      "birthYear": 1999,
+      "foot": "right",
+      "trophies": [
+        "Serie A"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "lautaro-martinez",
+      "nameAr": "لاوتارو مارتينيز",
+      "nameEn": "Lautaro Martínez",
+      "aliases": [
+        "Lautaro",
+        "لاوتارو"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Inter",
+      "clubs": [
+        "Inter",
+        "Racing Club"
+      ],
+      "leagues": [
+        "Serie A",
+        "Primera División Argentina"
+      ],
+      "birthYear": 1997,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Copa América",
+        "Serie A"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "julian-alvarez",
+      "nameAr": "خوليان ألفاريز",
+      "nameEn": "Julián Álvarez",
+      "aliases": [
+        "Julian Alvarez",
+        "ألفاريز"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Atlético Madrid",
+      "clubs": [
+        "Atlético Madrid",
+        "Manchester City",
+        "River Plate"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League",
+        "Primera División Argentina"
+      ],
+      "birthYear": 2000,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Copa América",
+        "UEFA Champions League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "enzo-fernandez",
+      "nameAr": "إنزو فيرنانديز",
+      "nameEn": "Enzo Fernández",
+      "aliases": [
+        "Enzo",
+        "إنزو"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": "Chelsea",
+      "clubs": [
+        "Chelsea",
+        "Benfica",
+        "River Plate"
+      ],
+      "leagues": [
+        "Premier League",
+        "Primeira Liga",
+        "Primera División Argentina"
+      ],
+      "birthYear": 2001,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "FIFA Club World Cup"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "emiliano-martinez",
+      "nameAr": "إيميليانو مارتينيز",
+      "nameEn": "Emiliano Martínez",
+      "aliases": [
+        "Dibu",
+        "مارتينيز"
+      ],
+      "nationality": "Argentina",
+      "continent": "South America",
+      "position": "GK",
+      "currentClub": "Aston Villa",
+      "clubs": [
+        "Aston Villa",
+        "Arsenal",
+        "Reading"
+      ],
+      "leagues": [
+        "Premier League",
+        "EFL Championship"
+      ],
+      "birthYear": 1992,
+      "foot": "right",
+      "trophies": [
+        "FIFA World Cup",
+        "Copa América"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "luis-diaz",
+      "nameAr": "لويس دياز",
+      "nameEn": "Luis Díaz",
+      "aliases": [
+        "Luis Diaz",
+        "دياز"
+      ],
+      "nationality": "Colombia",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Bayern Munich",
+      "clubs": [
+        "Bayern Munich",
+        "Liverpool",
+        "Porto"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Premier League",
+        "Primeira Liga"
+      ],
+      "birthYear": 1997,
+      "foot": "left",
+      "trophies": [
+        "Premier League",
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "moises-caicedo",
+      "nameAr": "مويسيس كايسيدو",
+      "nameEn": "Moisés Caicedo",
+      "aliases": [
+        "Caicedo",
+        "كايسيدو"
+      ],
+      "nationality": "Ecuador",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": "Chelsea",
+      "clubs": [
+        "Chelsea",
+        "Brighton",
+        "Independiente del Valle"
+      ],
+      "leagues": [
+        "Premier League",
+        "Ecuadorian Serie A"
+      ],
+      "birthYear": 2001,
+      "foot": "right",
+      "trophies": [
+        "FIFA Club World Cup"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "christian-pulisic",
+      "nameAr": "كريستيان بوليسيتش",
+      "nameEn": "Christian Pulisic",
+      "aliases": [
+        "Pulisic",
+        "بوليسيتش"
+      ],
+      "nationality": "United States",
+      "continent": "North America",
+      "position": "FW",
+      "currentClub": "AC Milan",
+      "clubs": [
+        "AC Milan",
+        "Chelsea",
+        "Borussia Dortmund"
+      ],
+      "leagues": [
+        "Serie A",
+        "Premier League",
+        "Bundesliga"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "achraf-hakimi",
+      "nameAr": "أشرف حكيمي",
+      "nameEn": "Achraf Hakimi",
+      "aliases": [
+        "Hakimi",
+        "حكيمي"
+      ],
+      "nationality": "Morocco",
+      "continent": "Africa",
+      "position": "DF",
+      "currentClub": "Paris Saint-Germain",
+      "clubs": [
+        "Paris Saint-Germain",
+        "Inter",
+        "Borussia Dortmund",
+        "Real Madrid"
+      ],
+      "leagues": [
+        "Ligue 1",
+        "Serie A",
+        "Bundesliga",
+        "La Liga"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Ligue 1",
+        "Serie A"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "sadio-mane",
+      "nameAr": "ساديو ماني",
+      "nameEn": "Sadio Mané",
+      "aliases": [
+        "Mane",
+        "ماني"
+      ],
+      "nationality": "Senegal",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "Al-Nassr",
+      "clubs": [
+        "Al-Nassr",
+        "Bayern Munich",
+        "Liverpool",
+        "Southampton",
+        "Red Bull Salzburg",
+        "Metz"
+      ],
+      "leagues": [
+        "Saudi Pro League",
+        "Bundesliga",
+        "Premier League",
+        "Austrian Bundesliga",
+        "Ligue 1"
+      ],
+      "birthYear": 1992,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "AFCON"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "victor-osimhen",
+      "nameAr": "فيكتور أوسيمين",
+      "nameEn": "Victor Osimhen",
+      "aliases": [
+        "Osimhen",
+        "أوسيمين"
+      ],
+      "nationality": "Nigeria",
+      "continent": "Africa",
+      "position": "FW",
+      "currentClub": "Galatasaray",
+      "clubs": [
+        "Galatasaray",
+        "Napoli",
+        "Lille",
+        "Wolfsburg",
+        "Charleroi"
+      ],
+      "leagues": [
+        "Süper Lig",
+        "Serie A",
+        "Ligue 1",
+        "Bundesliga",
+        "Belgian Pro League"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "Serie A"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "son-heung-min",
+      "nameAr": "سون هيونغ مين",
+      "nameEn": "Son Heung-min",
+      "aliases": [
+        "Son",
+        "سون"
+      ],
+      "nationality": "South Korea",
+      "continent": "Asia",
+      "position": "FW",
+      "currentClub": "LAFC",
+      "clubs": [
+        "LAFC",
+        "Tottenham Hotspur",
+        "Bayer Leverkusen",
+        "Hamburger SV"
+      ],
+      "leagues": [
+        "MLS",
+        "Premier League",
+        "Bundesliga"
+      ],
+      "birthYear": 1992,
+      "foot": "right",
+      "trophies": [
+        "UEFA Europa League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "kim-min-jae",
+      "nameAr": "كيم مين جاي",
+      "nameEn": "Kim Min-jae",
+      "aliases": [
+        "Kim",
+        "كيم مين جاي"
+      ],
+      "nationality": "South Korea",
+      "continent": "Asia",
+      "position": "DF",
+      "currentClub": "Bayern Munich",
+      "clubs": [
+        "Bayern Munich",
+        "Napoli",
+        "Fenerbahçe",
+        "Beijing Guoan"
+      ],
+      "leagues": [
+        "Bundesliga",
+        "Serie A",
+        "Süper Lig",
+        "Chinese Super League"
+      ],
+      "birthYear": 1996,
+      "foot": "right",
+      "trophies": [
+        "Serie A",
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "zlatan-ibrahimovic",
+      "nameAr": "زلاتان إبراهيموفيتش",
+      "nameEn": "Zlatan Ibrahimović",
+      "aliases": [
+        "Ibrahimovic",
+        "إبراهيموفيتش"
+      ],
+      "nationality": "Sweden",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": null,
+      "clubs": [
+        "Malmö FF",
+        "Ajax",
+        "Juventus",
+        "Inter",
+        "Barcelona",
+        "Milan",
+        "Paris Saint-Germain",
+        "Manchester United",
+        "LA Galaxy"
+      ],
+      "leagues": [
+        "Allsvenskan",
+        "Eredivisie",
+        "Serie A",
+        "La Liga",
+        "Ligue 1",
+        "Premier League",
+        "MLS"
+      ],
+      "birthYear": 1981,
+      "foot": "right",
+      "trophies": [
+        "Serie A",
+        "Ligue 1",
+        "Eredivisie",
+        "UEFA Europa League"
+      ],
+      "retired": true,
+      "verify": false
+    },
+    {
+      "id": "alexander-isak",
+      "nameAr": "ألكسندر إيزاك",
+      "nameEn": "Alexander Isak",
+      "aliases": [
+        "Isak",
+        "إيزاك"
+      ],
+      "nationality": "Sweden",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Liverpool",
+      "clubs": [
+        "Liverpool",
+        "Newcastle United",
+        "Real Sociedad",
+        "Borussia Dortmund",
+        "AIK"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga",
+        "Bundesliga",
+        "Allsvenskan"
+      ],
+      "birthYear": 1999,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "viktor-gyokeres",
+      "nameAr": "فيكتور غيوكيريس",
+      "nameEn": "Viktor Gyökeres",
+      "aliases": [
+        "Gyokeres",
+        "غيوكيريس"
+      ],
+      "nationality": "Sweden",
+      "continent": "Europe",
+      "position": "FW",
+      "currentClub": "Arsenal",
+      "clubs": [
+        "Arsenal",
+        "Sporting CP",
+        "Coventry City",
+        "Brighton"
+      ],
+      "leagues": [
+        "Premier League",
+        "Primeira Liga",
+        "EFL Championship"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "Primeira Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "martin-odegaard",
+      "nameAr": "مارتن أوديغارد",
+      "nameEn": "Martin Ødegaard",
+      "aliases": [
+        "Odegaard",
+        "أوديغارد"
+      ],
+      "nationality": "Norway",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Arsenal",
+      "clubs": [
+        "Arsenal",
+        "Real Madrid",
+        "Real Sociedad",
+        "Vitesse",
+        "Heerenveen"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga",
+        "Eredivisie"
+      ],
+      "birthYear": 1998,
+      "foot": "left",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "gavi",
+      "nameAr": "غافي",
+      "nameEn": "Gavi",
+      "aliases": [
+        "Pablo Gavi",
+        "غافي"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona"
+      ],
+      "leagues": [
+        "La Liga"
+      ],
+      "birthYear": 2004,
+      "foot": "right",
+      "trophies": [
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "jan-oblak",
+      "nameAr": "يان أوبلاك",
+      "nameEn": "Jan Oblak",
+      "aliases": [
+        "Oblak",
+        "أوبلاك"
+      ],
+      "nationality": "Slovenia",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": "Atlético Madrid",
+      "clubs": [
+        "Atlético Madrid",
+        "Benfica",
+        "Rio Ave"
+      ],
+      "leagues": [
+        "La Liga",
+        "Primeira Liga"
+      ],
+      "birthYear": 1993,
+      "foot": "right",
+      "trophies": [
+        "La Liga",
+        "UEFA Europa League"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "hakan-calhanoglu",
+      "nameAr": "هاكان تشالهان أوغلو",
+      "nameEn": "Hakan Çalhanoğlu",
+      "aliases": [
+        "Calhanoglu",
+        "تشالهان أوغلو"
+      ],
+      "nationality": "Turkey",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Inter",
+      "clubs": [
+        "Inter",
+        "AC Milan",
+        "Bayer Leverkusen",
+        "Karlsruher SC"
+      ],
+      "leagues": [
+        "Serie A",
+        "Bundesliga"
+      ],
+      "birthYear": 1994,
+      "foot": "left",
+      "trophies": [
+        "Serie A",
+        "Bundesliga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "alisson",
+      "nameAr": "أليسون بيكر",
+      "nameEn": "Alisson",
+      "aliases": [
+        "Alisson Becker",
+        "أليسون"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "GK",
+      "currentClub": "Liverpool",
+      "clubs": [
+        "Liverpool",
+        "Roma",
+        "Internacional"
+      ],
+      "leagues": [
+        "Premier League",
+        "Serie A",
+        "Brasileirão"
+      ],
+      "birthYear": 1992,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Copa América"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "ederson",
+      "nameAr": "إيدرسون",
+      "nameEn": "Ederson",
+      "aliases": [
+        "Ederson Moraes",
+        "إيدرسون"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "GK",
+      "currentClub": "Fenerbahçe",
+      "clubs": [
+        "Fenerbahçe",
+        "Manchester City",
+        "Benfica",
+        "Rio Ave"
+      ],
+      "leagues": [
+        "Süper Lig",
+        "Premier League",
+        "Primeira Liga"
+      ],
+      "birthYear": 1993,
+      "foot": "left",
+      "trophies": [
+        "UEFA Champions League",
+        "Premier League",
+        "Copa América"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "casemiro",
+      "nameAr": "كاسيميرو",
+      "nameEn": "Casemiro",
+      "aliases": [
+        "Casemiro",
+        "كاسيميرو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "MF",
+      "currentClub": "Manchester United",
+      "clubs": [
+        "Manchester United",
+        "Real Madrid",
+        "São Paulo"
+      ],
+      "leagues": [
+        "Premier League",
+        "La Liga",
+        "Brasileirão"
+      ],
+      "birthYear": 1992,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga",
+        "Copa América"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "rodrygo",
+      "nameAr": "رودريغو",
+      "nameEn": "Rodrygo",
+      "aliases": [
+        "Rodrygo Goes",
+        "رودريغو"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Real Madrid",
+      "clubs": [
+        "Real Madrid",
+        "Santos"
+      ],
+      "leagues": [
+        "La Liga",
+        "Brasileirão"
+      ],
+      "birthYear": 2001,
+      "foot": "right",
+      "trophies": [
+        "UEFA Champions League",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "raphinha",
+      "nameAr": "رافينيا",
+      "nameEn": "Raphinha",
+      "aliases": [
+        "Raphinha",
+        "رافينيا"
+      ],
+      "nationality": "Brazil",
+      "continent": "South America",
+      "position": "FW",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona",
+        "Leeds United",
+        "Rennes",
+        "Sporting CP"
+      ],
+      "leagues": [
+        "La Liga",
+        "Premier League",
+        "Ligue 1",
+        "Primeira Liga"
+      ],
+      "birthYear": 1996,
+      "foot": "left",
+      "trophies": [
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "dani-olmo",
+      "nameAr": "داني أولمو",
+      "nameEn": "Dani Olmo",
+      "aliases": [
+        "Olmo",
+        "أولمو"
+      ],
+      "nationality": "Spain",
+      "continent": "Europe",
+      "position": "MF",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona",
+        "RB Leipzig",
+        "Dinamo Zagreb"
+      ],
+      "leagues": [
+        "La Liga",
+        "Bundesliga",
+        "HNL"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "UEFA Euro",
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "william-saliba",
+      "nameAr": "ويليام صليبا",
+      "nameEn": "William Saliba",
+      "aliases": [
+        "Saliba",
+        "صليبا"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": "Arsenal",
+      "clubs": [
+        "Arsenal",
+        "Marseille",
+        "OGC Nice",
+        "Saint-Étienne"
+      ],
+      "leagues": [
+        "Premier League",
+        "Ligue 1"
+      ],
+      "birthYear": 2001,
+      "foot": "right",
+      "trophies": [],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "mike-maignan",
+      "nameAr": "مايك ماينان",
+      "nameEn": "Mike Maignan",
+      "aliases": [
+        "Maignan",
+        "ماينان"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "GK",
+      "currentClub": "AC Milan",
+      "clubs": [
+        "AC Milan",
+        "Lille",
+        "Paris Saint-Germain"
+      ],
+      "leagues": [
+        "Serie A",
+        "Ligue 1"
+      ],
+      "birthYear": 1995,
+      "foot": "right",
+      "trophies": [
+        "Serie A"
+      ],
+      "retired": false,
+      "verify": true
+    },
+    {
+      "id": "jules-kounde",
+      "nameAr": "جول كوندي",
+      "nameEn": "Jules Koundé",
+      "aliases": [
+        "Kounde",
+        "كوندي"
+      ],
+      "nationality": "France",
+      "continent": "Europe",
+      "position": "DF",
+      "currentClub": "Barcelona",
+      "clubs": [
+        "Barcelona",
+        "Sevilla",
+        "Bordeaux"
+      ],
+      "leagues": [
+        "La Liga",
+        "Ligue 1"
+      ],
+      "birthYear": 1998,
+      "foot": "right",
+      "trophies": [
+        "La Liga"
+      ],
+      "retired": false,
+      "verify": true
+    }
+  ]
+}
