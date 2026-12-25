@@ -15,8 +15,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -40,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -251,6 +254,36 @@ private fun AttemptsBalls(attemptsLeft: Int) {
     }
 }
 
+/** ألوان ثابتة لتمييز اللاعبين بسرعة في الإعداد والدور ولوحة النقاط. */
+private val PlayerColors = listOf(
+    Color(0xFF35C759),
+    Color(0xFFF2C94C),
+    Color(0xFF4DA3FF),
+    Color(0xFFFF7A59),
+    Color(0xFFB388FF),
+    Color(0xFF2DD4BF),
+)
+
+/** دائرة ملونة تحمل أول حرف من اسم اللاعب، أو رقمه قبل كتابة الاسم. */
+@Composable
+private fun PlayerAvatar(name: String, index: Int, modifier: Modifier = Modifier) {
+    val color = PlayerColors[index.mod(PlayerColors.size)]
+    Box(
+        modifier = modifier
+            .size(46.dp)
+            .clip(CircleShape)
+            .background(color),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = name.trim().firstOrNull()?.toString() ?: "${index + 1}",
+            color = Color(0xFF102018),
+            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
 @Composable
 private fun MissingGame(viewModel: GameViewModel) {
     ScreenColumn {
@@ -395,7 +428,7 @@ private fun HomeScreen(viewModel: GameViewModel, state: GameUiState) {
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "لعبة أسئلة وتخمين على هاتف واحد، يتناوب عليها اللاعبون.",
+                text = "لعبة جماعية لاثنين إلى ستة لاعبين: اسألوا، استنتجوا، وخمّنوا معًا.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -414,40 +447,65 @@ private fun HomeScreen(viewModel: GameViewModel, state: GameUiState) {
             )
         }
 
-        SectionCard("عدد اللاعبين") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            ) {
-                for (count in GameEngine.MIN_PLAYERS..GameEngine.MAX_PLAYERS) {
-                    ChoiceChip(
-                        text = count.toString(),
-                        selected = state.playerCount == count,
-                        onClick = { viewModel.setPlayerCount(count) },
+        SectionCard("اللاعبون (${state.playerCount} من ${GameEngine.MAX_PLAYERS})") {
+            Text(
+                text = "أضف من تريد اللعب معه؛ لكل لاعب لون يميّزه طوال الجولة.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            for (index in 0 until state.playerCount) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    PlayerAvatar(state.names.getOrElse(index) { "" }, index)
+                    OutlinedTextField(
+                        value = state.names.getOrElse(index) { "" },
+                        onValueChange = { viewModel.setName(index, it) },
+                        label = { Text("اسم اللاعب ${index + 1}") },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
                     )
+                    if (state.playerCount > GameEngine.MIN_PLAYERS) {
+                        TextButton(onClick = { viewModel.removePlayer(index) }) {
+                            Text("حذف")
+                        }
+                    }
                 }
             }
-        }
-
-        SectionCard("أسماء اللاعبين") {
-            for (index in 0 until state.playerCount) {
-                OutlinedTextField(
-                    value = state.names.getOrElse(index) { "" },
-                    onValueChange = { viewModel.setName(index, it) },
-                    label = { Text("اسم اللاعب ${index + 1}") },
-                    singleLine = true,
+            if (state.playerCount < GameEngine.MAX_PLAYERS) {
+                SecondaryAction("+ إضافة لاعب") { viewModel.addPlayer() }
+            } else {
+                Text(
+                    text = "وصلتم إلى الحد الأقصى: ستة لاعبين.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
                 )
             }
         }
 
-        val namesReady = state.names.take(state.playerCount).all { it.isNotBlank() }
-        PrimaryAction("ابدأ اللعب", enabled = namesReady) { viewModel.startGame() }
+        val enteredNames = state.names.take(state.playerCount).map { it.trim() }
+        val hasDuplicateNames = enteredNames.filter { it.isNotEmpty() }
+            .map { it.lowercase() }.distinct().size !=
+            enteredNames.count { it.isNotEmpty() }
+        val namesReady = enteredNames.all { it.isNotBlank() } && !hasDuplicateNames
+        PrimaryAction("ابدأ اللعب معًا", enabled = namesReady) { viewModel.startGame() }
         if (!namesReady) {
             Text(
-                text = "اكتب أسماء جميع اللاعبين لبدء اللعب.",
+                text = if (hasDuplicateNames) {
+                    "الأسماء مكررة؛ اجعل اسم كل لاعب مختلفًا حتى لا تختلط الأدوار."
+                } else {
+                    "اكتب أسماء جميع اللاعبين لبدء اللعب."
+                },
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (hasDuplicateNames) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
             )
@@ -588,17 +646,42 @@ private fun HandToTurnScreen(viewModel: GameViewModel, state: GameUiState) {
 private fun PlayersStatusCard(game: GameState) {
     SectionCard("اللاعبون") {
         game.players.forEach { player ->
+            val isCurrent = player.id == game.currentPlayer.id
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        if (isCurrent) {
+                            MaterialTheme.colorScheme.surfaceVariant
+                        } else {
+                            Color.Transparent
+                        },
+                    )
+                    .border(
+                        width = if (isCurrent) 1.dp else 0.dp,
+                        color = if (isCurrent) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            Color.Transparent
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                    )
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                PlayerAvatar(player.name, player.id)
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = player.name +
-                            if (player.id == game.currentPlayer.id) " (دوره الآن)" else "",
+                        text = player.name + if (isCurrent) "  • دوره الآن" else "",
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
+                        color = if (isCurrent) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
                     )
                     Text(
                         text = if (player.cardRevealed) {
@@ -623,6 +706,7 @@ private fun PlayersStatusCard(game: GameState) {
     }
 }
 
+/** بطاقات كبيرة لاختيار اللاعب المستهدف باللمس، بدل شرائح صغيرة. */
 @Composable
 private fun TargetSelector(
     targets: List<Participant>,
@@ -637,15 +721,121 @@ private fun TargetSelector(
         )
         return
     }
-    Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         targets.forEach { target ->
-            ChoiceChip(
-                text = target.name,
-                selected = target.id == selectedId,
-                onClick = { onSelect(target.id) },
+            val selected = target.id == selectedId
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(
+                        if (selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant
+                        },
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        },
+                        shape = RoundedCornerShape(16.dp),
+                    )
+                    .clickable { onSelect(target.id) }
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                PlayerAvatar(target.name, target.id)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = target.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                    Text(
+                        text = "النقاط: ${target.score}  •  محاولاته المتبقية: ${target.attemptsLeft}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                }
+                Text(
+                    text = if (selected) "مختار ✓" else "اختر",
+                    fontWeight = FontWeight.Bold,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimary
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * لوحة أدلة عملية: كل ما عُرف عن بطاقة اللاعب المختار في مكان واحد،
+ * حتى لا يضطر اللاعبون إلى تذكّر إجابات الجولة كلها أو البحث في السجل.
+ */
+@Composable
+private fun ClueBoard(game: GameState, target: Participant?) {
+    if (target == null) return
+    val answered = game.questions.filter { it.targetId == target.id && it.answer != null }
+    val wrongGuesses = game.guesses.filter { it.targetId == target.id && !it.correct }
+    SectionCard("أدلة عن بطاقة ${target.name}") {
+        if (answered.isEmpty() && wrongGuesses.isEmpty()) {
+            Text(
+                text = "لا أدلة بعد عن ${target.name}. اطرح أول سؤال لتبدأ الاستنتاج.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        answered.forEach { record ->
+            val answer = record.answer
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = when (answer) {
+                        Answer.YES -> "✓ نعم"
+                        Answer.NO -> "✕ لا"
+                        Answer.NOT_SURE -> "؟ غير مؤكد"
+                        null -> ""
+                    },
+                    fontWeight = FontWeight.Bold,
+                    color = when (answer) {
+                        Answer.YES -> MaterialTheme.colorScheme.primary
+                        Answer.NO -> MaterialTheme.colorScheme.error
+                        else -> MaterialTheme.colorScheme.secondary
+                    },
+                    modifier = Modifier.width(92.dp),
+                )
+                Text(
+                    text = record.question.textAr,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+        wrongGuesses.forEach { record ->
+            Text(
+                text = "✕ ليست بطاقته: ${record.guessedName}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -1107,24 +1297,52 @@ private fun TurnScreen(viewModel: GameViewModel, state: GameUiState) {
 
         PlayersStatusCard(game)
 
-        SectionCard("اختر اللاعب المستهدف") {
+        Text(
+            text = "١ اختر لاعبًا  ←  ٢ اسأل أو خمّن",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.secondary,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+        )
+        SectionCard("١) اختر اللاعب المستهدف") {
             TargetSelector(targets, target?.id) { selectedTargetId = it }
         }
 
+        ClueBoard(game, target)
+
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            ChoiceChip(
-                text = "اطرح سؤالًا",
-                selected = mode == TurnMode.QUESTION,
+            Button(
                 onClick = { mode = TurnMode.QUESTION },
-            )
-            ChoiceChip(
-                text = "خمّن البطاقة",
-                selected = mode == TurnMode.GUESS,
+                modifier = Modifier.weight(1f).height(56.dp),
+                colors = if (mode == TurnMode.QUESTION) {
+                    ButtonDefaults.buttonColors()
+                } else {
+                    ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
+            ) {
+                Text("❓ اطرح سؤالًا", fontWeight = FontWeight.Bold)
+            }
+            Button(
                 onClick = { mode = TurnMode.GUESS },
-            )
+                modifier = Modifier.weight(1f).height(56.dp),
+                colors = if (mode == TurnMode.GUESS) {
+                    ButtonDefaults.buttonColors()
+                } else {
+                    ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
+            ) {
+                Text("🎯 خمّن البطاقة", fontWeight = FontWeight.Bold)
+            }
         }
 
         when (mode) {
@@ -1320,6 +1538,7 @@ private fun AfterAnswerScreen(viewModel: GameViewModel, state: GameUiState) {
         SectionCard("اختر اللاعب المستهدف للتخمين") {
             TargetSelector(targets, target?.id) { selectedTargetId = it }
         }
+        ClueBoard(game, target)
         SectionCard("التخمين") {
             GuessSection(viewModel, game, target)
         }

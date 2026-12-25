@@ -69,6 +69,35 @@ class GameViewModel(private val deck: List<Footballer>) : ViewModel() {
         }
     }
 
+    /** يضيف مقعد لاعب جديد في إعداد اللعب الجماعي، حتى ستة لاعبين. */
+    fun addPlayer() {
+        _uiState.update { state ->
+            if (state.playerCount >= GameEngine.MAX_PLAYERS) {
+                state
+            } else {
+                state.copy(playerCount = state.playerCount + 1, message = null)
+            }
+        }
+    }
+
+    /** يحذف مقعد لاعب من الإعداد مع إزاحة الأسماء التالية، ولا ينزل عن لاعبين. */
+    fun removePlayer(index: Int) {
+        _uiState.update { state ->
+            if (state.playerCount <= GameEngine.MIN_PLAYERS || index !in 0 until state.playerCount) {
+                state
+            } else {
+                val names = state.names.toMutableList()
+                names.removeAt(index)
+                names += ""
+                state.copy(
+                    playerCount = state.playerCount - 1,
+                    names = names,
+                    message = null,
+                )
+            }
+        }
+    }
+
     fun setName(index: Int, name: String) {
         _uiState.update { state ->
             state.copy(
