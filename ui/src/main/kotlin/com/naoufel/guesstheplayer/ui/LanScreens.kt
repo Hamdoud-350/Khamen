@@ -563,7 +563,7 @@ private fun LanTurnSection(viewModel: GameViewModel, snapshot: LanSnapshot) {
         SectionCard("إجابتك") {
             Text(
                 text = "سُئلت: ${lastQuestion.textAr}\n" +
-                    "أجبت: ${Answer.valueOf(lastQuestion.answer).labelAr}",
+                    "أجبت: ${Answer.valueOf(lastQuestion.answer!!).labelAr}",
                 style = MaterialTheme.typography.bodyLarge,
             )
             SecondaryAction("تراجع عن إجابتي (ضغطت زرًا خاطئًا)") {
