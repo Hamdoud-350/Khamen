@@ -112,6 +112,7 @@ class LanSession(
     private var beaconSocket: DatagramSocket? = null
     private val clientConns = ConcurrentHashMap<String, ClientConn>()
     private val roomLock = Any()
+    private val broadcastLock = Any()
 
     // --- حالة العميل ---
     private var clientSocket: Socket? = null
@@ -333,7 +334,7 @@ class LanSession(
     }
 
     /** يرسل لكل متصل لقطته المخصصة، ويحدّث شاشة المضيف نفسه. */
-    private fun broadcastSnapshots() {
+    private fun broadcastSnapshots() = synchronized(broadcastLock) {
         val currentRoom: LanRoom
         val hostSnapshot: LanSnapshot
         val perClient: List<Pair<ClientConn, LanSnapshot>>
@@ -391,6 +392,12 @@ class LanSession(
 
     /** فعل من واجهة المضيف نفسه، يمر بالقواعد نفسها كأفعال العملاء. */
     fun hostAction(rawMessage: LanClientMessage) {
+        if (_state.value.mode != LanMode.HOST) return
+        // أفعال المضيف تكتب في مقابس العملاء؛ لا تنفذها على خيط الواجهة أبدًا.
+        scope.launch { hostActionOnIo(rawMessage) }
+    }
+
+    private fun hostActionOnIo(rawMessage: LanClientMessage) {
         if (_state.value.mode != LanMode.HOST) return
         val message = if (rawMessage.actionId.isBlank()) {
             rawMessage.copy(actionId = java.util.UUID.randomUUID().toString())
