@@ -1,5 +1,6 @@
 package com.naoufel.guesstheplayer.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,6 +52,17 @@ import com.naoufel.guesstheplayer.engine.TurnStage
 internal fun LanScreen(viewModel: GameViewModel) {
     val lan by viewModel.lanState.collectAsStateWithLifecycle()
     val snapshot = lan.snapshot
+    var confirmingExit by remember { mutableStateOf(false) }
+
+    // زر الرجوع: في الإعداد يعود للرئيسية، وداخل غرفة يطلب تأكيدًا
+    // حتى لا تنتهي الجلسة بضغطة عابرة.
+    BackHandler {
+        if (snapshot == null) {
+            viewModel.closeLanSetup()
+        } else {
+            confirmingExit = true
+        }
+    }
 
     when {
         snapshot == null -> LanSetupScreen(viewModel, lan)
@@ -58,6 +70,16 @@ internal fun LanScreen(viewModel: GameViewModel) {
         else -> LanGameScreen(viewModel, lan, snapshot)
     }
 
+    if (confirmingExit && snapshot != null) {
+        ExitConfirmDialog(
+            isHost = lan.isHost,
+            onConfirm = {
+                confirmingExit = false
+                viewModel.lanLeaveOrClose()
+            },
+            onDismiss = { confirmingExit = false },
+        )
+    }
     lan.error?.let { error ->
         AlertDialog(
             onDismissRequest = viewModel.lanSession::clearError,

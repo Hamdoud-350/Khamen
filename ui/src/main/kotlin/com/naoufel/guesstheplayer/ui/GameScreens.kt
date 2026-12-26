@@ -1,5 +1,6 @@
 package com.naoufel.guesstheplayer.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -67,6 +68,15 @@ import com.naoufel.guesstheplayer.engine.Position
 @Composable
 fun GuessThePlayerApp(viewModel: GameViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var confirmingExitGame by remember { mutableStateOf(false) }
+
+    // زر الرجوع أثناء جولة على هاتف واحد يطلب تأكيدًا قبل إنهائها؛
+    // شاشة LAN تعالج الرجوع بنفسها، والرئيسية تخرج كالمعتاد.
+    BackHandler(
+        enabled = state.screen != AppScreen.HOME && state.screen != AppScreen.LAN,
+    ) {
+        confirmingExitGame = true
+    }
 
     when (state.screen) {
         AppScreen.HOME -> HomeScreen(viewModel, state)
@@ -80,6 +90,30 @@ fun GuessThePlayerApp(viewModel: GameViewModel) {
         AppScreen.AFTER_ANSWER -> AfterAnswerScreen(viewModel, state)
         AppScreen.ROUND_END -> RoundEndScreen(viewModel, state)
         AppScreen.LAN -> LanScreen(viewModel)
+    }
+
+    if (confirmingExitGame) {
+        AlertDialog(
+            onDismissRequest = { confirmingExitGame = false },
+            title = { Text("إنهاء اللعبة؟") },
+            text = {
+                Text(
+                    "ستنتهي الجولة الحالية وتضيع نقاطها، وتعود إلى الشاشة " +
+                        "الرئيسية. هل أنت متأكد؟",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmingExitGame = false
+                        viewModel.backHome()
+                    },
+                ) { Text("نعم، أنهِ اللعبة") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmingExitGame = false }) { Text("تراجع") }
+            },
+        )
     }
 
     val message = state.message
