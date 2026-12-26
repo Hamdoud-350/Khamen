@@ -254,6 +254,42 @@ class LanRoomTest {
     }
 
     @Test
+    fun guestQuestionOverTheWireReachesHostAsPending() {
+        val (room, host, guest) = startedRoom()
+        // دور المضيف أولًا: يسأل، يجيب الضيف، ينتهي الدور.
+        room.ask(host.token, guest.id, GameQuestion.Retired(false))
+        room.answer(guest.token, Answer.YES)
+        room.endTurn(host.token)
+        // الضيف يرسل سؤاله كما عبر الشبكة: ترميز ثم فك عند المضيف.
+        val (type, value) = LanCodec.encodeQuestion(GameQuestion.PositionIs(Position.FORWARD))
+        val wire = LanCodec.decodeClient(
+            LanCodec.encodeClient(
+                LanClientMessage(
+                    type = "ask",
+                    actionId = "ask-1",
+                    targetId = host.id,
+                    questionType = type,
+                    questionValue = value,
+                ),
+            ),
+        )
+        assertTrue(room.markActionProcessed(guest.token, wire.actionId))
+        room.ask(
+            guest.token,
+            wire.targetId,
+            LanCodec.decodeQuestion(wire.questionType, wire.questionValue),
+        )
+        val hostView = room.snapshotFor(host.token)
+        assertEquals(TurnStage.AWAITING_ANSWER.name, hostView.stage)
+        assertNotNull(hostView.pendingQuestion)
+        assertEquals(guest.id, hostView.pendingQuestion!!.askerId)
+        assertEquals(host.id, hostView.pendingQuestion!!.targetId)
+        // إعادة إرسال الفعل نفسه بعد انقطاع لا تكرر السؤال.
+        assertFalse(room.markActionProcessed(guest.token, wire.actionId))
+        assertEquals(2, hostView.questions.size)
+    }
+
+    @Test
     fun roomCodeIsFourDigits() {
         repeat(50) {
             val code = LanRoom.generateRoomCode(Random(it))

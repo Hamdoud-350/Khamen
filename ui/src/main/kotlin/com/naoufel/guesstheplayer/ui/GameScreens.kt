@@ -962,6 +962,7 @@ internal fun QuestionBuilder(
     viewModel: GameViewModel,
     targetName: String?,
     askButtonText: String = "اطرح السؤال ومرّر الهاتف",
+    quickAsk: Boolean = false,
     onAsk: (GameQuestion) -> Unit,
 ) {
     var category by remember { mutableStateOf(QuestionCategory.NATIONALITY) }
@@ -1021,30 +1022,53 @@ internal fun QuestionBuilder(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ChoiceChip("هل هو مهاجم؟", false) {
-                category = QuestionCategory.POSITION
-                selectedPosition = Position.FORWARD
+                if (quickAsk) onAsk(GameQuestion.PositionIs(Position.FORWARD)) else {
+                    category = QuestionCategory.POSITION
+                    selectedPosition = Position.FORWARD
+                }
             }
             ChoiceChip("هل هو مدافع؟", false) {
-                category = QuestionCategory.POSITION
-                selectedPosition = Position.DEFENDER
+                if (quickAsk) onAsk(GameQuestion.PositionIs(Position.DEFENDER)) else {
+                    category = QuestionCategory.POSITION
+                    selectedPosition = Position.DEFENDER
+                }
             }
             ChoiceChip("هل اعتزل؟", false) {
-                category = QuestionCategory.RETIRED
-                retiredValue = true
+                if (quickAsk) onAsk(GameQuestion.Retired(true)) else {
+                    category = QuestionCategory.RETIRED
+                    retiredValue = true
+                }
             }
             ChoiceChip("هل ما زال يلعب؟", false) {
-                category = QuestionCategory.RETIRED
-                retiredValue = false
+                if (quickAsk) onAsk(GameQuestion.Retired(false)) else {
+                    category = QuestionCategory.RETIRED
+                    retiredValue = false
+                }
             }
             ChoiceChip("هل قدمه اليسرى؟", false) {
-                category = QuestionCategory.FOOT
-                selectedFoot = Foot.LEFT
+                if (quickAsk) onAsk(GameQuestion.FootIs(Foot.LEFT)) else {
+                    category = QuestionCategory.FOOT
+                    selectedFoot = Foot.LEFT
+                }
             }
             ChoiceChip("هل عمره بين 20 و30؟", false) {
-                category = QuestionCategory.AGE
-                minAgeText = "20"
-                maxAgeText = "30"
+                if (quickAsk) onAsk(GameQuestion.AgeRange(20, 30)) else {
+                    category = QuestionCategory.AGE
+                    minAgeText = "20"
+                    maxAgeText = "30"
+                }
             }
+        }
+        // زر الإرسال في الأعلى أيضًا: كان أسفل قائمة قيم طويلة فلا يصل
+        // إليه اللاعب، فيبدو أن السؤال لا يُرسل.
+        if (question != null && targetName != null) {
+            Text(
+                text = "سؤالك إلى $targetName: ${question.textAr}",
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            PrimaryAction(text = askButtonText) { onAsk(question) }
         }
         Text(
             text = "اختر نوع السؤال",
@@ -1090,7 +1114,7 @@ internal fun QuestionBuilder(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            filtered.take(40).forEach { value ->
+            filtered.take(8).forEach { value ->
                 val selected = value == selectedValue
                 Box(
                     modifier = Modifier
@@ -1118,9 +1142,9 @@ internal fun QuestionBuilder(
                     )
                 }
             }
-            if (filtered.size > 40) {
+            if (filtered.size > 8) {
                 Text(
-                    text = "تظهر أول أربعين قيمة؛ اكتب في حقل البحث لتصفية القائمة.",
+                    text = "اكتب في حقل البحث لتصفية القائمة.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

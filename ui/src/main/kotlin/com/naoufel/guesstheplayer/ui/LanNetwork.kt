@@ -124,6 +124,10 @@ class LanSession(
     private var lastRoomCode: String = ""
     @Volatile private var intentionalClose = false
 
+    /** أفعال عميل لم تصل بعد (انقطاع لحظي)؛ تُعاد بعد إعادة الاتصال،
+     * ومعرّف الفعل يمنع المضيف من تنفيذها مرتين. */
+    private val pendingClientActions = java.util.concurrent.ConcurrentLinkedQueue<LanClientMessage>()
+
     // --- الاكتشاف ---
     private var discoverySocket: DatagramSocket? = null
     private var discoveryJob: Job? = null
@@ -330,6 +334,8 @@ class LanSession(
                     ),
                 )
             }
+            // لقطة تصحيحية حتى لا تبقى شاشة العميل على حالة قديمة.
+            broadcastSnapshots()
         }
     }
 
@@ -347,9 +353,12 @@ class LanSession(
         }
         _state.update { it.copy(snapshot = hostSnapshot, error = null) }
         perClient.forEach { (conn, snapshot) ->
-            runCatching {
+            // فشل الإرسال يعني اتصالًا ميتًا؛ أغلقه ليعيد العميل الاتصال
+            // ويستلم لقطة حديثة، بدل ابتلاع الفشل فلا يصله السؤال أبدًا.
+            val sent = runCatching {
                 conn.send(LanServerMessage(type = "snapshot", snapshot = snapshot))
-            }
+            }.isSuccess
+            if (!sent) runCatching { conn.socket.close() }
         }
     }
 
@@ -542,6 +551,7 @@ class LanSession(
                             error = null,
                         )
                     }
+                    flushPendingClientActions()
                     scope.launch { clientPingLoop(socket) }
                     clientReadLoop(socket, reader)
                 }
@@ -562,6 +572,19 @@ class LanSession(
                         "بنقطة اتصال الآخر، وأن عنوان IP ورمز الغرفة صحيحان.",
                 )
                 resetToNone(keepError = true)
+            }
+        }
+    }
+
+
+    /** يعيد إرسال الأفعال المعلقة بعد نجاح الاتصال/إعادة الاتصال. */
+    private fun flushPendingClientActions() {
+        while (true) {
+            val next = pendingClientActions.poll() ?: return
+            val sent = runCatching { sendClientMessage(next) }.isSuccess
+            if (!sent) {
+                pendingClientActions.add(next)
+                return
             }
         }
     }
@@ -657,6 +680,7 @@ class LanSession(
                             error = null,
                         )
                     }
+                    flushPendingClientActions()
                     scope.launch { clientPingLoop(socket) }
                     clientReadLoop(socket, reader)
                     return
@@ -716,7 +740,11 @@ class LanSession(
         scope.launch {
             val sent = runCatching { sendClientMessage(stamped) }.isSuccess
             if (!sent && !intentionalClose) {
-                showError("تعذر إرسال الفعل؛ تحقق من الاتصال بالمضيف")
+                // لا يضيع الفعل (سؤالًا كان أو غيره): يُحفظ ويُعاد إرساله
+                // تلقائيًا بعد إعادة الاتصال.
+                pendingClientActions.add(stamped)
+                showError("انقطع الاتصال لحظة؛ سيُرسل فعلك تلقائيًا عند عودته")
+                runCatching { clientSocket?.close() }
             }
         }
     }

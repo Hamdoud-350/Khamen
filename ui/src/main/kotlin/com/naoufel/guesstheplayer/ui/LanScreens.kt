@@ -741,12 +741,21 @@ private fun LanTurnSection(viewModel: GameViewModel, snapshot: LanSnapshot) {
 
     if (stage == TurnStage.ASKING.name && mode == LanTurnMode.QUESTION) {
         SectionCard("اطرح سؤالك") {
-            QuestionBuilder(
-                viewModel = viewModel,
-                targetName = target?.name,
-                askButtonText = "أرسل السؤال",
-            ) { question ->
-                target?.let { viewModel.lanAsk(it.id, question) }
+            if (target != null && !target.connected) {
+                Text(
+                    text = "${target.name} منقطع الآن؛ انتظر إعادة اتصاله قبل سؤاله.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            } else {
+                QuestionBuilder(
+                    viewModel = viewModel,
+                    targetName = target?.name,
+                    askButtonText = "أرسل السؤال",
+                    quickAsk = true,
+                ) { question ->
+                    target?.let { viewModel.lanAsk(it.id, question) }
+                }
             }
         }
     } else {
