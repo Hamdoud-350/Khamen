@@ -116,10 +116,7 @@ private fun LanSetupScreen(viewModel: GameViewModel, lan: LanUiState) {
     var selectedRoom by remember { mutableStateOf<DiscoveredRoom?>(null) }
 
     ScreenColumn {
-        ScreenTitle(
-            "🌐 اللعب عبر الشبكة المحلية",
-            "كل لاعب على هاتفه، على شبكة Wi-Fi نفسها أو عبر نقطة اتصال أحد الهاتفين، من دون إنترنت.",
-        )
+        ScreenTitle("🌐 اللعب عبر LAN", "نفس Wi-Fi أو نقطة اتصال — بلا إنترنت")
 
         SectionCard("اسمك في الغرفة") {
             OutlinedTextField(
@@ -131,14 +128,7 @@ private fun LanSetupScreen(viewModel: GameViewModel, lan: LanUiState) {
             )
         }
 
-        SectionCard("إنشاء غرفة (أنت المضيف)") {
-            Text(
-                text = "ينشئ هاتفك الغرفة ويعرض رمزًا من أربعة أرقام. " +
-                    "ينضم أصدقاؤك من هواتفهم على الشبكة نفسها؛ وإن فعّلت نقطة " +
-                    "الاتصال في هاتفك واتصلوا بها، فأنت المضيف أيضًا.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        SectionCard("إنشاء غرفة") {
             if (lan.localIps.isNotEmpty()) {
                 Text(
                     text = "عناوين هاتفك على الشبكة: ${lan.localIps.joinToString("، ")}",
@@ -180,7 +170,7 @@ private fun LanSetupScreen(viewModel: GameViewModel, lan: LanUiState) {
                             if (selected) {
                                 MaterialTheme.colorScheme.primary
                             } else {
-                                MaterialTheme.colorScheme.surfaceVariant
+                                Glass.fill
                             },
                         )
                         .clickable { selectedRoom = room }
@@ -260,18 +250,13 @@ private fun LanSetupScreen(viewModel: GameViewModel, lan: LanUiState) {
             }
         }
 
-        SectionCard("إن لم ينجح الاتصال") {
-            Text(
-                text = "• تأكد أن الهاتفين على شبكة Wi-Fi نفسها، أو أن أحدهما " +
-                    "متصل بنقطة اتصال الآخر (وليس بشبكة مختلفة).\n" +
-                    "• أوقف VPN إن كان يعمل، واسمح للتطبيق بالوصول إلى الشبكة " +
-                    "المحلية إن سأل النظام.\n" +
-                    "• بعض الشبكات العامة تعزل الأجهزة عن بعضها؛ جرّب نقطة " +
-                    "اتصال هاتف المضيف بدلًا منها.\n" +
-                    "• أبقِ شاشة الغرفة مفتوحة عند المضيف أثناء الانضمام واللعب.",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
+        Text(
+            text = "لا اتصال؟ أوقف VPN، أو جرّب نقطة اتصال هاتف المضيف، وأبقِ شاشته مفتوحة.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         SecondaryAction("العودة إلى الشاشة الرئيسية") { viewModel.closeLanSetup() }
     }
@@ -675,7 +660,7 @@ private fun LanTurnSection(viewModel: GameViewModel, snapshot: LanSnapshot) {
                         if (selected) {
                             MaterialTheme.colorScheme.primary
                         } else {
-                            MaterialTheme.colorScheme.surfaceVariant
+                            Glass.fill
                         },
                     )
                     .clickable { selectedTargetId = candidate.id }
@@ -897,7 +882,7 @@ private fun LanGuessSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .background(Glass.fill)
                     .clickable {
                         selected = footballer
                         query = footballer.nameAr
@@ -1068,9 +1053,9 @@ private fun CardLikeBox(borderColor: Color, content: @Composable () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .background(Glass.fill)
+            .border(1.dp, borderColor.copy(alpha = 0.6f), RoundedCornerShape(24.dp))
             .padding(14.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { content() }
@@ -1087,7 +1072,7 @@ private fun LanPlayerRow(player: LanPlayerView, snapshot: LanSnapshot) {
             .clip(RoundedCornerShape(14.dp))
             .background(
                 if (isCurrent) {
-                    MaterialTheme.colorScheme.surfaceVariant
+                    Glass.fill
                 } else {
                     Color.Transparent
                 },

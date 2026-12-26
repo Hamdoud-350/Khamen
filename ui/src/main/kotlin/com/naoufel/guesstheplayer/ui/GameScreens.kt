@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -169,8 +170,8 @@ internal fun ScreenColumn(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(horizontal = 18.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         content()
     }
@@ -200,72 +201,100 @@ internal fun ScreenTitle(title: String, subtitle: String? = null) {
     }
 }
 
+/** بطاقة زجاجية شفافة بحد مضيء وزوايا واسعة، بأسلوب Liquid Glass. */
 @Composable
 internal fun SectionCard(title: String, content: @Composable () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(28.dp))
+            .background(Glass.fill)
+            .border(1.dp, Glass.border, RoundedCornerShape(28.dp)),
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.secondary,
-            )
+            if (title.isNotBlank()) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
             content()
         }
     }
 }
 
+/** زر رئيسي زجاجي متدرج على هيئة كبسولة كبيرة سهلة اللمس. */
 @Composable
 internal fun PrimaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
+    val colors = MaterialTheme.colorScheme
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(54.dp),
+            .height(58.dp)
+            .alpha(if (enabled) 1f else 0.4f)
+            .clip(RoundedCornerShape(50))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(colors.primary, Color(0xFF64D2FF)),
+                ),
+            )
+            .border(1.dp, Glass.highlight, RoundedCornerShape(50))
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(
+            text,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.onPrimary,
+        )
     }
 }
 
+/** زر ثانوي زجاجي شفاف. */
 @Composable
 internal fun SecondaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    OutlinedButton(
-        onClick = onClick,
-        enabled = enabled,
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(54.dp),
+            .height(58.dp)
+            .alpha(if (enabled) 1f else 0.4f)
+            .clip(RoundedCornerShape(50))
+            .background(Glass.fillStrong)
+            .border(1.dp, Glass.border, RoundedCornerShape(50))
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
         Text(text, style = MaterialTheme.typography.titleMedium)
     }
 }
 
-/** زر اختيار صغير على هيئة شريحة، من دون الاعتماد على مكوّنات تجريبية. */
+/** شريحة اختيار زجاجية بارتفاع لمس مريح. */
 @Composable
 internal fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(
         modifier = Modifier
+            .height(46.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (selected) colors.primary else colors.surfaceVariant)
+            .background(if (selected) colors.primary else Glass.fill)
             .border(
                 width = 1.dp,
-                color = if (selected) colors.primary else colors.outline,
+                color = if (selected) Glass.highlight else Glass.border,
                 shape = RoundedCornerShape(50),
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 9.dp),
+            .padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            color = if (selected) colors.onPrimary else colors.onSurfaceVariant,
+            color = if (selected) colors.onPrimary else colors.onSurface,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             style = MaterialTheme.typography.bodyMedium,
         )
@@ -330,9 +359,9 @@ private fun TurnBanner(game: GameState, stageText: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .border(2.dp, color, RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .background(Glass.fillStrong)
+            .border(1.dp, color.copy(alpha = 0.7f), RoundedCornerShape(24.dp))
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -445,10 +474,11 @@ internal fun FootballerCard(footballer: Footballer, currentYear: Int) {
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = Glass.fillStrong),
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
-            MaterialTheme.colorScheme.secondary,
+            MaterialTheme.colorScheme.secondary.copy(alpha = 0.6f),
         ),
     ) {
         Column(
@@ -525,33 +555,16 @@ private fun HomeScreen(viewModel: GameViewModel, state: GameUiState) {
 
         SectionCard("كيف تُلعب؟") {
             Text(
-                "• يحصل كل لاعب على بطاقة سرية للاعب كرة قدم، يراها وحده ويحفظها.\n" +
-                    "• في دورك اختر لاعبًا آخر واطرح عليه سؤالًا واحدًا جوابه نعم أو لا " +
-                    "عن بطاقته، فيجيب: نعم، أو لا، أو لست متأكدًا.\n" +
-                    "• لديك ثلاث محاولات لتخمين بطاقات الآخرين في الجولة؛ " +
-                    "والتخمين الصحيح يمنحك نقطة ونقطة إضافية عن كل محاولة لم تستخدمها.\n" +
-                    "• تنتهي الجولة عند كشف كل البطاقات أو نفاد إمكان التخمين.",
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-
-        SectionCard("كل لاعب على هاتفه عبر الشبكة المحلية") {
-            Text(
-                text = "أنشئ غرفة على هاتفك أو انضم إلى غرفة صديق، على شبكة " +
-                    "Wi-Fi نفسها أو عبر نقطة اتصال أحد الهاتفين، من دون إنترنت. " +
-                    "لكل لاعب بطاقته السرية على هاتفه وحده.",
+                "بطاقة سرية لكل لاعب • سؤال نعم/لا في دورك • " +
+                    "ثلاث محاولات تخمين، والصحيح يمنح نقاطًا أكثر كلما بقيت محاولات.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            PrimaryAction("🌐 إنشاء غرفة أو الانضمام عبر LAN") { viewModel.openLan() }
         }
 
-        SectionCard("أو على هاتف واحد بالتناوب — اللاعبون (${state.playerCount} من ${GameEngine.MAX_PLAYERS})") {
-            Text(
-                text = "أضف من تريد اللعب معه؛ لكل لاعب لون يميّزه طوال الجولة.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        PrimaryAction("🌐 العب عبر LAN — كل لاعب على هاتفه") { viewModel.openLan() }
+
+        SectionCard("على هاتف واحد — اللاعبون (${state.playerCount} من ${GameEngine.MAX_PLAYERS})") {
             for (index in 0 until state.playerCount) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
