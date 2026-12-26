@@ -102,7 +102,10 @@ class LanSession(
     private val appContext: Context?,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val _state = MutableStateFlow(LanUiState())
+    private val prefs = appContext?.getSharedPreferences("lan", Context.MODE_PRIVATE)
+    private val _state = MutableStateFlow(
+        LanUiState(myName = prefs?.getString("last_name", "") ?: ""),
+    )
     val state: StateFlow<LanUiState> = _state.asStateFlow()
 
     // --- حالة المضيف ---
@@ -159,6 +162,7 @@ class LanSession(
             return
         }
         intentionalClose = false
+        prefs?.edit()?.putString("last_name", cleanName)?.apply()
         _state.update {
             it.copy(
                 mode = LanMode.HOST,
@@ -492,6 +496,7 @@ class LanSession(
                 return showError("رمز الغرفة أربعة أرقام كما يظهر عند المضيف")
         }
         intentionalClose = false
+        prefs?.edit()?.putString("last_name", cleanName)?.apply()
         myToken = ""
         lastHostIp = cleanIp
         lastHostPort = port

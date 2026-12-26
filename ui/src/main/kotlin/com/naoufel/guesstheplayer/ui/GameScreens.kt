@@ -46,7 +46,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -232,6 +234,7 @@ internal fun SectionCard(title: String, content: @Composable () -> Unit) {
 @Composable
 internal fun PrimaryAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val haptics = LocalHapticFeedback.current
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -244,7 +247,10 @@ internal fun PrimaryAction(text: String, enabled: Boolean = true, onClick: () ->
                 ),
             )
             .border(1.dp, Glass.highlight, RoundedCornerShape(50))
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(enabled = enabled) {
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                onClick()
+            },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -452,6 +458,11 @@ private fun HandPhoneScreen(
 /** بطاقة لاعب كرة قدم بمعلوماتها الكاملة، من دون شعارات أو صور رسمية. */
 @Composable
 internal fun FootballerCard(footballer: Footballer, currentYear: Int) {
+    val appear by animateFloatAsState(
+        targetValue = 1f,
+        animationSpec = tween(450),
+        label = "cardAppear",
+    )
     val rows = mutableListOf<Pair<String, String>>()
     rows += "الجنسية" to footballer.nationality
     if (footballer.continent.isNotBlank()) rows += "القارة" to footballer.continent
@@ -473,7 +484,13 @@ internal fun FootballerCard(footballer: Footballer, currentYear: Int) {
     rows += "الحالة" to if (footballer.retired) "معتزل" else "ما زال يلعب"
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                alpha = appear
+                scaleX = 0.96f + 0.04f * appear
+                scaleY = 0.96f + 0.04f * appear
+            },
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = Glass.fillStrong),
         border = androidx.compose.foundation.BorderStroke(

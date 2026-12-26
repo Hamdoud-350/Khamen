@@ -30,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -268,6 +270,7 @@ private fun LanSetupScreen(viewModel: GameViewModel, lan: LanUiState) {
 
 @Composable
 private fun LanLobbyScreen(viewModel: GameViewModel, lan: LanUiState, snapshot: LanSnapshot) {
+    val clipboard = LocalClipboardManager.current
     val you = snapshot.you
     var confirmingExit by remember { mutableStateOf(false) }
     val allReady = snapshot.players.size >= GameEngine.MIN_PLAYERS &&
@@ -279,12 +282,16 @@ private fun LanLobbyScreen(viewModel: GameViewModel, lan: LanUiState, snapshot: 
 
         SectionCard("رمز الغرفة") {
             Text(
-                text = snapshot.roomCode,
+                text = snapshot.roomCode + "  ⧉",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        clipboard.setText(AnnotatedString(snapshot.roomCode))
+                    },
                 style = MaterialTheme.typography.displayMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
             )
             Text(
                 text = if (lan.isHost) {
