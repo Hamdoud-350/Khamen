@@ -392,8 +392,14 @@ private fun LanGameScreen(viewModel: GameViewModel, lan: LanUiState, snapshot: L
     var confirmingExit by remember { mutableStateOf(false) }
     var cardShown by remember(snapshot.roundNumber) { mutableStateOf(true) }
     var shownGuessSequence by remember { mutableStateOf(snapshot.guesses.size) }
+    var shownQuestionSequence by remember(snapshot.roundNumber) { mutableStateOf(0) }
     val newGuess = snapshot.guesses.lastOrNull()
         ?.takeIf { it.sequence > shownGuessSequence }
+    // سؤال وارد إليّ لم أره بعد: يُعرض في نافذة فوق كل شيء مع أزرار
+    // الإجابة، فلا يضيع أسفل شاشة طويلة كما كان يحدث.
+    val incomingQuestion = snapshot.pendingQuestion?.takeIf {
+        it.targetId == snapshot.yourId && it.sequence > shownQuestionSequence
+    }
 
     ScreenColumn {
         ScreenTitle(
@@ -436,6 +442,14 @@ private fun LanGameScreen(viewModel: GameViewModel, lan: LanUiState, snapshot: L
             }
         }
 
+        // الفعل أولًا: طرح السؤال أو الإجابة عنه في أعلى الشاشة مباشرة،
+        // قبل البطاقة السرية وقائمة اللاعبين والسجل.
+        when (snapshot.lanPhase) {
+            LanPhase.ROUND_FINISHED -> LanRoundEndSection(viewModel, lan, snapshot)
+            LanPhase.IN_GAME -> LanTurnSection(viewModel, snapshot)
+            LanPhase.LOBBY -> Unit
+        }
+
         // بطاقتي السرية على هاتفي وحده.
         val myCard = you?.card?.toFootballer()
         if (myCard != null && snapshot.lanPhase == LanPhase.IN_GAME) {
@@ -459,17 +473,48 @@ private fun LanGameScreen(viewModel: GameViewModel, lan: LanUiState, snapshot: L
             snapshot.players.forEach { player -> LanPlayerRow(player, snapshot) }
         }
 
-        when (snapshot.lanPhase) {
-            LanPhase.ROUND_FINISHED -> LanRoundEndSection(viewModel, lan, snapshot)
-            LanPhase.IN_GAME -> LanTurnSection(viewModel, snapshot)
-            LanPhase.LOBBY -> Unit
-        }
-
         LanHistoryCard(snapshot)
 
         SecondaryAction(if (lan.isHost) "إغلاق الغرفة وإنهاء الجلسة" else "مغادرة الغرفة") {
             confirmingExit = true
         }
+    }
+
+    if (incomingQuestion != null) {
+        val askerName = snapshot.players
+            .firstOrNull { it.id == incomingQuestion.askerId }?.name ?: "السائل"
+        fun answerAndClose(answer: Answer) {
+            shownQuestionSequence = incomingQuestion.sequence
+            viewModel.lanAction(
+                LanClientMessage(type = "answer", answer = answer.name),
+            )
+        }
+        AlertDialog(
+            onDismissRequest = { shownQuestionSequence = incomingQuestion.sequence },
+            title = { Text("❓ سؤال من $askerName") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = incomingQuestion.textAr,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = "أجب بحسب بطاقتك السرية.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    PrimaryAction("✓ نعم") { answerAndClose(Answer.YES) }
+                    SecondaryAction("✕ لا") { answerAndClose(Answer.NO) }
+                    SecondaryAction("؟ لست متأكدًا") { answerAndClose(Answer.NOT_SURE) }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { shownQuestionSequence = incomingQuestion.sequence },
+                ) { Text("أجب لاحقًا من الشاشة") }
+            },
+        )
     }
 
     if (confirmingExit) {

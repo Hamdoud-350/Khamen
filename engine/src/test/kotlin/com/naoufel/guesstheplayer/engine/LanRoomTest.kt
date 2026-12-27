@@ -290,6 +290,57 @@ class LanRoomTest {
     }
 
     @Test
+    fun rejectedAskDoesNotBurnItsActionId() {
+        val (room, host, guest) = startedRoom()
+        // الضيف يسأل قبل دوره فيُرفض؛ معرّف فعله يجب ألا يُسجل،
+        // وإلا ابتُلعت إعادة الإرسال بصمت بعد أن يأتي دوره.
+        assertFalse(room.isActionProcessed(guest.token, "ask-retry"))
+        try {
+            room.ask(guest.token, host.id, GameQuestion.Retired(true))
+            fail("كان يجب رفض سؤال الضيف قبل دوره")
+        } catch (expected: IllegalArgumentException) {
+            // متوقع: ليس دوره بعد
+        }
+        assertFalse(
+            "فعل مرفوض لا يحرق معرّفه",
+            room.isActionProcessed(guest.token, "ask-retry"),
+        )
+        // يلعب المضيف دوره كاملًا، ثم ينجح سؤال الضيف بالمعرّف نفسه.
+        room.ask(host.token, guest.id, GameQuestion.Retired(false))
+        room.answer(guest.token, Answer.YES)
+        room.endTurn(host.token)
+        room.ask(guest.token, host.id, GameQuestion.Retired(true))
+        assertTrue(room.markActionProcessed(guest.token, "ask-retry"))
+        assertTrue(room.isActionProcessed(guest.token, "ask-retry"))
+        val hostView = room.snapshotFor(host.token)
+        assertEquals(guest.id, hostView.pendingQuestion!!.askerId)
+        assertEquals(host.id, hostView.pendingQuestion!!.targetId)
+    }
+
+    @Test
+    fun hostQuestionIsPendingInGuestSnapshot() {
+        val (room, host, guest) = startedRoom()
+        room.ask(host.token, guest.id, GameQuestion.PositionIs(Position.FORWARD))
+        // لقطة الضيف نفسها تحمل السؤال المعلق موجهًا إليه، فيظهر على هاتفه.
+        val guestView = room.snapshotFor(guest.token)
+        assertEquals(TurnStage.AWAITING_ANSWER.name, guestView.stage)
+        assertNotNull(guestView.pendingQuestion)
+        assertEquals(host.id, guestView.pendingQuestion!!.askerId)
+        assertEquals(guest.id, guestView.pendingQuestion!!.targetId)
+        assertTrue(guestView.pendingQuestion!!.textAr.isNotBlank())
+        // وترميز اللقطة عبر الشبكة لا يفقد السؤال.
+        val wire = LanCodec.decodeServer(
+            LanCodec.encodeServer(
+                LanServerMessage(type = "snapshot", snapshot = guestView),
+            ),
+        )
+        assertEquals(
+            guestView.pendingQuestion,
+            wire.snapshot!!.pendingQuestion,
+        )
+    }
+
+    @Test
     fun roomCodeIsFourDigits() {
         repeat(50) {
             val code = LanRoom.generateRoomCode(Random(it))

@@ -305,9 +305,18 @@ class LanRoom(
     fun seatByToken(token: String): Seat? = seats.firstOrNull { it.token == token }
 
     /**
-     * يسجل معرّف فعل قبل تنفيذه؛ يعيد false إذا كان الفعل نفسه عولج من قبل
-     * (إعادة إرسال بعد انقطاع مثلًا) فيتجاهله المضيف بدل تكرار أثره.
+     * هل نُفّذ هذا الفعل من قبل بنجاح؟ (إعادة إرسال بعد انقطاع مثلًا.)
+     * الفحص وحده لا يسجل شيئًا: التسجيل بعد نجاح التنفيذ فقط عبر
+     * [markActionProcessed]، حتى لا يحرق فعلٌ مرفوض معرّفه فيُبتلع
+     * بصمت عند إعادة إرساله بعد زوال سبب الرفض.
      * الأفعال بلا معرّف (ping/join) لا تُحجب أبدًا.
+     */
+    fun isActionProcessed(token: String, actionId: String): Boolean =
+        actionId.isNotBlank() && processedActionIds[token]?.contains(actionId) == true
+
+    /**
+     * يسجل معرّف فعل بعد نجاح تنفيذه؛ يعيد false إذا كان مسجلًا أصلًا.
+     * يجب أن يقع الفحص والتنفيذ والتسجيل تحت قفل طبقة الشبكة نفسه.
      */
     fun markActionProcessed(token: String, actionId: String): Boolean {
         if (actionId.isBlank()) return true

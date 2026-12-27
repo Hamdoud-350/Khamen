@@ -304,30 +304,33 @@ class LanSession(
         try {
             synchronized(roomLock) {
                 val currentRoom = room ?: throw IllegalStateException("أُغلقت الغرفة")
-                if (!currentRoom.markActionProcessed(token, message.actionId)) {
-                    return // فعل مكرر (إعادة إرسال بعد انقطاع)؛ أثره مطبق أصلًا
-                }
-                when (message.type) {
-                    "ready" -> currentRoom.setReady(token, message.ready)
-                    "start" -> currentRoom.start(token)
-                    "ask" -> currentRoom.ask(
-                        token,
-                        message.targetId,
-                        LanCodec.decodeQuestion(message.questionType, message.questionValue),
-                    )
-                    "answer" -> currentRoom.answer(
-                        token,
-                        com.naoufel.guesstheplayer.engine.Answer.valueOf(message.answer),
-                    )
-                    "undo" -> currentRoom.undoAnswer(token)
-                    "guess" -> currentRoom.guess(token, message.targetId, message.footballerId)
-                    "end_turn" -> currentRoom.endTurn(token)
-                    "next_round" -> currentRoom.startNextRound(token)
-                    "leave" -> currentRoom.leave(token)
-                    "kick" -> currentRoom.kickDisconnected(token, message.targetId)
-                    else -> throw IllegalArgumentException("فعل غير معروف: ${message.type}")
+                if (!currentRoom.isActionProcessed(token, message.actionId)) {
+                    when (message.type) {
+                        "ready" -> currentRoom.setReady(token, message.ready)
+                        "start" -> currentRoom.start(token)
+                        "ask" -> currentRoom.ask(
+                            token,
+                            message.targetId,
+                            LanCodec.decodeQuestion(message.questionType, message.questionValue),
+                        )
+                        "answer" -> currentRoom.answer(
+                            token,
+                            com.naoufel.guesstheplayer.engine.Answer.valueOf(message.answer),
+                        )
+                        "undo" -> currentRoom.undoAnswer(token)
+                        "guess" -> currentRoom.guess(token, message.targetId, message.footballerId)
+                        "end_turn" -> currentRoom.endTurn(token)
+                        "next_round" -> currentRoom.startNextRound(token)
+                        "leave" -> currentRoom.leave(token)
+                        "kick" -> currentRoom.kickDisconnected(token, message.targetId)
+                        else -> throw IllegalArgumentException("فعل غير معروف: ${message.type}")
+                    }
+                    // التسجيل بعد نجاح التنفيذ فقط: فعل مرفوض لا يحرق معرّفه،
+                    // فتنجح إعادة إرساله (من قائمة إعادة الاتصال مثلًا).
+                    currentRoom.markActionProcessed(token, message.actionId)
                 }
             }
+            // حتى الفعل المكرر يرد بلقطة حديثة، فلا يبقى المرسل بلا أثر مرئي.
             broadcastSnapshots()
         } catch (error: Exception) {
             runCatching {
@@ -355,7 +358,7 @@ class LanSession(
                 runCatching { conn to currentRoom.snapshotFor(token) }.getOrNull()
             }
         }
-        _state.update { it.copy(snapshot = hostSnapshot, error = null) }
+        _state.update { it.copy(snapshot = hostSnapshot, status = statusFor(hostSnapshot, it.status)) }
         perClient.forEach { (conn, snapshot) ->
             // فشل الإرسال يعني اتصالًا ميتًا؛ أغلقه ليعيد العميل الاتصال
             // ويستلم لقطة حديثة، بدل ابتلاع الفشل فلا يصله السؤال أبدًا.
@@ -406,6 +409,7 @@ class LanSession(
     /** فعل من واجهة المضيف نفسه، يمر بالقواعد نفسها كأفعال العملاء. */
     fun hostAction(rawMessage: LanClientMessage) {
         if (_state.value.mode != LanMode.HOST) return
+        noteOutgoingAction(rawMessage.type)
         // أفعال المضيف تكتب في مقابس العملاء؛ لا تنفذها على خيط الواجهة أبدًا.
         scope.launch { hostActionOnIo(rawMessage) }
     }
@@ -420,7 +424,7 @@ class LanSession(
         try {
             synchronized(roomLock) {
                 val currentRoom = room ?: return
-                if (!currentRoom.markActionProcessed(hostToken, message.actionId)) return
+                if (currentRoom.isActionProcessed(hostToken, message.actionId)) return
                 when (message.type) {
                     "ready" -> currentRoom.setReady(hostToken, message.ready)
                     "start" -> currentRoom.start(hostToken)
@@ -440,6 +444,7 @@ class LanSession(
                     "kick" -> currentRoom.kickDisconnected(hostToken, message.targetId)
                     else -> throw IllegalArgumentException("فعل غير معروف: ${message.type}")
                 }
+                currentRoom.markActionProcessed(hostToken, message.actionId)
             }
             broadcastSnapshots()
         } catch (error: Exception) {
@@ -601,8 +606,15 @@ class LanSession(
                 if (line.isBlank()) continue
                 val message = runCatching { LanCodec.decodeServer(line) }.getOrNull() ?: continue
                 when (message.type) {
+                    // لا نمسح الخطأ هنا: لقطة تصحيحية تلي رسالة خطأ مباشرة،
+                    // ومسحه كان يجعل رفض السؤال صامتًا لا يراه المرسل.
                     "snapshot" -> _state.update {
-                        it.copy(snapshot = message.snapshot ?: it.snapshot, error = null)
+                        val snapshot = message.snapshot ?: it.snapshot
+                        it.copy(
+                            snapshot = snapshot,
+                            status = snapshot?.let { snap -> statusFor(snap, it.status) }
+                                ?: it.status,
+                        )
                     }
                     "ping" -> sendClientMessage(LanClientMessage(type = "pong"))
                     "pong" -> Unit
@@ -737,6 +749,7 @@ class LanSession(
     /** فعل من واجهة العميل إلى المضيف، مختوم بمعرّف فريد لمنع التكرار. */
     fun clientAction(message: LanClientMessage) {
         if (_state.value.mode != LanMode.CLIENT) return
+        noteOutgoingAction(message.type)
         val stamped = if (message.actionId.isBlank()) {
             message.copy(actionId = java.util.UUID.randomUUID().toString())
         } else {
@@ -847,6 +860,29 @@ class LanSession(
     // ------------------------------------------------------------------
     // مساعدات
     // ------------------------------------------------------------------
+
+    /** يعرض خطأ للمستخدم بدل ابتلاعه (مثل فعل بلا جلسة شبكة). */
+    fun surfaceError(message: String) = showError(message)
+
+    /** عند بدء فعل جديد: نمسح خطأ قديمًا ونظهر أن السؤال في طريقه. */
+    private fun noteOutgoingAction(type: String) {
+        _state.update {
+            it.copy(
+                error = null,
+                status = if (type == "ask") "جارٍ إرسال سؤالك..." else it.status,
+            )
+        }
+    }
+
+    /** حالة مرئية تؤكد وصول السؤال: معلق باسمي يعني أنه وصل فعلًا. */
+    private fun statusFor(snapshot: LanSnapshot, previous: String?): String? {
+        val pending = snapshot.pendingQuestion ?: return previous
+        return when {
+            pending.askerId == snapshot.yourId -> "✅ وصل سؤالك؛ بانتظار الإجابة"
+            pending.targetId == snapshot.yourId -> "❓ وصلك سؤال؛ أجب عنه"
+            else -> previous
+        }
+    }
 
     fun clearError() {
         _state.update { it.copy(error = null) }

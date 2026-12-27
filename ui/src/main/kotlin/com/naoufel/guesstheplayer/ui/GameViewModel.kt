@@ -290,7 +290,9 @@ class GameViewModel(
         when (lanSession.state.value.mode) {
             LanMode.HOST -> lanSession.hostAction(message)
             LanMode.CLIENT -> lanSession.clientAction(message)
-            LanMode.NONE -> Unit
+            LanMode.NONE -> lanSession.surfaceError(
+                "لا توجد جلسة شبكة نشطة؛ أنشئ غرفة أو انضم إلى غرفة أولًا.",
+            )
         }
     }
 
